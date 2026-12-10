@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Competency Questions Generation",
+    "subtitle": "The two destinations for reviewed ontology requirements",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "run", "label": "Requirements and portable ontology" },
+    { "id": "audit", "label": "Release audit" }
+  ],
+  "nodes": [
+    { "id": "formulate", "lane": "run", "col": 0, "type": "frontend", "label": "Formulate", "sublabel": "1 · Reviewed batch" },
+    { "id": "review", "lane": "run", "col": 1, "type": "backend", "label": "Review terms", "sublabel": "2–5 · Requirements" },
+    { "id": "choose", "lane": "run", "col": 2, "type": "security", "label": "Choose route", "sublabel": "Operator decision" },
+    { "id": "coverage", "lane": "audit", "col": 3, "type": "database", "label": "Audit release", "sublabel": "6 · Coverage and gaps" },
+    { "id": "inputs", "lane": "run", "col": 3, "type": "backend", "label": "Axioms & tests", "sublabel": "7–8 · Drafted separately", "width": 108 },
+    { "id": "generate", "lane": "run", "col": 4, "type": "security", "label": "Generate OWL", "sublabel": "9 · Approve scope", "width": 104 },
+    { "id": "correct", "lane": "run", "col": 5, "type": "backend", "label": "Check & repair", "sublabel": "10 · Offline verdict", "width": 108 }
+  ],
+  "edges": [
+    { "from": "formulate", "to": "review" },
+    { "from": "review", "to": "choose" },
+    { "from": "choose", "to": "coverage", "label": "All term stages approved", "role": "branch" },
+    { "from": "choose", "to": "inputs", "role": "branch" },
+    { "from": "inputs", "to": "generate" },
+    { "from": "generate", "to": "correct" }
+  ],
+  "semanticChecks": {
+    "allowedRoots": ["formulate"],
+    "allowedTerminals": ["coverage", "correct"],
+    "requiredPaths": [
+      { "from": "formulate", "to": "coverage" },
+      { "from": "formulate", "to": "correct" }
+    ]
+  }
+}

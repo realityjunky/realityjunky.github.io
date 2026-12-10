@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harrison Xie's engineering portfolio. Badger turns Markdown Skills into reviewable workflows. PrimEvo gives research data a governed semantic layer.">
+  <title>Harrison Xie · Engineering Portfolio</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="identity" href="#top">Harrison Xie</a>
+      <nav aria-label="Main navigation">
+        <a href="#badger">Badger</a>
+        <a href="#primevo">PrimEvo</a>
+        <a class="github" href="https://github.com/realityjunky">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">Workflow systems<br class="wide-only"> and semantic data<span>.</span></h1>
+          <p>I build tools for agent-assisted work and research data, with explicit human decisions and a record of how each result was produced.</p>
+        </div>
+        <nav class="work-index" aria-label="Selected work">
+          <p class="eyebrow">Selected work</p>
+          <a href="#badger">
+            <span><strong>Badger</strong><small>Agent workflow engine</small></span>
+            <span class="index-arrow" aria-hidden="true">↘</span>
+          </a>
+          <a href="#primevo">
+            <span><strong>PrimEvo</strong><small>Research data semantic layer</small></span>
+            <span class="index-arrow" aria-hidden="true">↘</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <article class="project shell" id="badger" aria-labelledby="badger-title">
+      <header class="project-intro">
+        <div>
+          <p class="eyebrow project-label">Workflow engineering</p>
+          <h2 id="badger-title">Badger</h2>
+        </div>
+        <div class="project-description">
+          <p>Badger turns Markdown Skills into versioned workflow packages that agents and people can run together. The workflow defines what happens next, which artifacts move between steps, and where a person must make a decision.</p>
+          <div class="link-row">
+            <a class="action" href="https://github.com/realityjunky/Badger">Source code <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/realityjunky/Badger/blob/main/docs/badger-workflow-manual.html">Workflow manual <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="architecture" aria-label="Badger architecture">
+        <div><h3>Creator</h3><p>Builds a package from an agreed workflow plan and pinned source Skills.</p></div>
+        <div><h3>WorkflowRuntime</h3><p>Owns run state, validates evidence and records transitions so work can resume.</p></div>
+        <div><h3>Dashboard &amp; MCP</h3><p>Agents prepare work through MCP. Signed-in people review artifacts and answer gates.</p></div>
+      </div>
+
+      <section class="workflow panel" id="cq-workflow" aria-labelledby="cq-title">
+        <header class="panel-heading">
+          <div>
+            <h3 id="cq-title">Competency Questions Generation</h3>
+            <p>A competency question states what an ontology needs to answer. This workflow takes a reviewed batch of those questions through term modeling, then checks an existing release or builds a standalone ontology.</p>
+          </div>
+          <a class="text-link diagram-link" href="cq-workflow.html">Explore the diagram <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <h4 class="eyebrow flow-label">Shared requirements</h4>
+        <ol class="stages shared" role="list">
+          <li><details><summary><span class="stage-number" aria-label="Stage 1">01</span><span class="stage-name">Formulate</span></summary><p>Draft questions from declared sources. Review candidate decisions and English wording, then prepare the accepted batch.</p></details></li>
+          <li><details><summary><span class="stage-number" aria-label="Stage 2">02</span><span class="stage-name">Atomize</span></summary><p>Split each question into atomic questions and record how to recombine their answers.</p></details></li>
+          <li><details><summary><span class="stage-number" aria-label="Stage 3">03</span><span class="stage-name">Extract terms</span></summary><p>Propose explicit and implied classes, properties and named entities for each atomic question.</p></details></li>
+          <li><details><summary><span class="stage-number" aria-label="Stage 4">04</span><span class="stage-name">Identify terms</span></summary><p>Remove modeling artifacts and recategorize named entities. A scoped skip can carry reviewed extraction into the portable route.</p></details></li>
+          <li><details><summary><span class="stage-number" aria-label="Stage 5">05</span><span class="stage-name">Refine terms</span></summary><p>Merge equivalent concepts and harmonize names across the batch to produce the requirements.</p></details></li>
+        </ol>
+
+        <div class="decision"><span aria-hidden="true">↓</span><strong>Engineer chooses the destination</strong></div>
+
+        <div class="branches">
+          <section class="branch audit" aria-labelledby="audit-title">
+            <h4 id="audit-title">Release audit</h4>
+            <p>All four term stages must run and have current recorded approvals.</p>
+            <ol class="stages" start="6" role="list">
+              <li><details open><summary><span class="stage-number" aria-label="Stage 6">06</span><span class="stage-name">Audit coverage</span></summary><p>Compare required terms with the selected Semantic Release and proposed workbook entries. Report coverage and gaps for each question.</p></details></li>
+            </ol>
+          </section>
+          <section class="branch portable" aria-labelledby="portable-title">
+            <h4 id="portable-title">Portable ontology</h4>
+            <p>Starts from the reviewed requirements.</p>
+            <ol class="stages" start="7" role="list">
+              <li><details><summary><span class="stage-number" aria-label="Stage 7">07</span><span class="stage-name">Draft axioms</span></summary><p>State the class and property relationships the ontology needs to assert.</p></details></li>
+              <li><details><summary><span class="stage-number" aria-label="Stage 8">08</span><span class="stage-name">Draft tests</span></summary><p>Derive tests from the questions and requirements in a separate context so they can check the axiom design independently.</p></details></li>
+              <li><details><summary><span class="stage-number" aria-label="Stage 9">09</span><span class="stage-name">Generate ontology</span></summary><p>Generate an OWL candidate with question references and provenance. The engineer approves the exact baseline and offline check scope.</p></details></li>
+              <li><details><summary><span class="stage-number" aria-label="Stage 10">10</span><span class="stage-name">Check and correct</span></summary><p>Run the approved offline checks and apply bounded repairs. The verdict records which checks ran and which findings remain open.</p></details></li>
+            </ol>
+          </section>
+        </div>
+
+        <p class="review-note"><strong>Review and rework.</strong> The engineer authorizes recording each term review against its current artifact. An authorized send-back opens a new Attempt and supersedes the affected evidence.</p>
+      </section>
+    </article>
+
+    <article class="project shell primevo" id="primevo" aria-labelledby="primevo-title">
+      <header class="project-intro">
+        <div>
+          <p class="eyebrow project-label">Research data architecture</p>
+          <h2 id="primevo-title">PrimEvo</h2>
+        </div>
+        <div class="project-description">
+          <p>PrimEvo adds a semantic layer to research data in PostgreSQL. A versioned ontology and its mappings define shared terms, while the Semantic Gateway executes queries against a selected release and returns typed results with provenance.</p>
+        </div>
+      </header>
+
+      <section class="panel semantic-panel" aria-labelledby="semantic-title">
+        <header class="panel-heading">
+          <div>
+            <h3 id="semantic-title">From source data to a traceable answer</h3>
+            <p>PostgreSQL remains the authority for research facts. The ontology release governs their meaning and which questions the query layer can answer.</p>
+          </div>
+        </header>
+        <ol class="semantic-flow" role="list">
+          <li><strong>Review and publish</strong><span>Compile vocabulary, mappings and checks from a pinned Ontology Snapshot.</span></li>
+          <li><strong>Resolve and validate</strong><span>Resolve terms from the selected release and validate a canonical query plan in the Semantic Gateway.</span></li>
+          <li><strong>Execute and trace</strong><span>Run the plan against the selected backend and return a typed page with provenance and revision context.</span></li>
+        </ol>
+        <dl class="backends">
+          <div><dt>Direct SQL</dt><dd>The default path queries PostgreSQL through the released mappings.</dd></div>
+          <div><dt>Ontop</dt><dd>Virtual RDF translates graph queries over PostgreSQL at read time.</dd></div>
+          <div><dt>Fuseki / TDB2</dt><dd>Materialized RDF queries a graph projection built from a pinned data revision.</dd></div>
+        </dl>
+        <p class="backend-note">The RDF adapters were checked against Direct SQL on a pinned synthetic test corpus.</p>
+      </section>
+
+      <div class="case-note">
+        <div>
+          <p class="eyebrow">Illustrative competency question</p>
+          <p class="question">“What sample type was recorded for this research sample?”</p>
+        </div>
+        <p>Badger’s CQ workflow can turn the question into explicit vocabulary requirements. In PrimEvo, a released mapping connects the sample-type term to stored data, and the query response carries the release and data revision behind the answer.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="shell footer">
+    <span>Harrison Xie</span>
+    <a class="text-link" href="https://github.com/realityjunky">GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
