@@ -252,16 +252,18 @@ kbd { display: inline-block; padding: 0 .25rem; min-width: 1.25rem; border-radiu
 .contact-grid p:nth-child(2) { box-shadow: 0 -1px var(--line); }
 #copy { color: var(--muted); width: 1.75rem; height: 1.75rem; }
 #copy:hover { color: var(--emphasis); }
-.links { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1rem; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem; }
 .links::before { grid-column: 1 / -1; }
 .links a {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 1rem;
   padding: 1rem;
   font-size: 1rem;
   font-weight: 500;
 }
+.links a > span:not(.logo) { min-width: 0; }
 .links a:nth-child(2) { border-inline: 1px solid var(--line); }
 .links a:first-child { border-right: 1px solid var(--line); }
 .links a:last-child { border-left: 1px solid var(--line); }
