@@ -1,0 +1,42 @@
+@page {
+  size: letter;
+  margin: .62in .72in .65in;
+  @bottom-left { content: "realityjunky.github.io"; color: #575965; font: 9pt Geist, sans-serif; }
+  @bottom-right { content: counter(page) " / " counter(pages); color: #575965; font: 9pt Geist, sans-serif; }
+}
+
+:root {
+  color-scheme: light;
+  --ink: #17191e;
+  --muted: #50535c;
+  --page: white;
+  --accent: #c13e20;
+  --line: #dcdcdc;
+}
+body { print-color-adjust: exact; font: 10.5pt/1.4 var(--sans); }
+.frame { width: 100%; border: 0; }
+.bar, .skip, .back, .toast, dialog, footer, .cover, .profile, .overview, .links,
+#about, .activity, #stack, #projects, .entry h3 span, .tags, .tile, .icon,
+main > section:not(.profile)::before, #education .bullets { display: none; }
+.cv-only { display: block; }
+h1 { font-size: 25pt; }
+.job { font-size: 13pt; margin-block: 3pt 6pt; font-weight: 550; }
+.job span, .continuation span { float: right; font-size: 10pt; font-weight: 450; color: var(--muted); }
+.contact { color: var(--accent); font: 9.5pt var(--mono); margin-bottom: 12pt; }
+h2 { font-size: 15pt; line-height: 1.45; padding: 0; margin-top: 14pt; border-bottom: 1pt solid var(--accent); }
+dl { display: grid; grid-template-columns: 95pt auto; margin-block: 9pt 0; row-gap: 5pt; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+.entry { padding: 9pt 0; break-inside: avoid; }
+.entry h3 { margin: 0; font-size: 12pt; font-weight: 650; }
+summary { font-size: 10.5pt; font-weight: 500; }
+summary > span { display: flex; align-items: baseline; justify-content: space-between; width: 100%; }
+small, summary small { font-size: 9.5pt; margin: 0; }
+.entry .bullets { font: inherit; padding: 4pt 0 0 15pt; }
+.bullets li + li { margin-top: 2.5pt; }
+.continuation { break-before: page; font-weight: 600; font-size: 13pt; border-bottom: 1pt solid var(--accent); padding-bottom: 5pt; }
+.entry .related { margin: 5pt 0 0; font-size: 10pt; }
+.related a, .bullets a { color: var(--accent); text-decoration: none; }
+.paper { font: 500 10.5pt/1.4 var(--sans); padding: 7pt 0; break-inside: avoid; }
+.paper small { margin-top: 1pt; color: var(--muted); }
+.paper[href] small::after { content: "   /   " attr(data-doi); color: var(--accent); }

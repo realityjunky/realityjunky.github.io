@@ -3,153 +3,361 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Harrison Xie's engineering portfolio. Badger turns Markdown Skills into reviewable workflows. PrimEvo gives research data a governed semantic layer.">
-  <title>Harrison Xie · Engineering Portfolio</title>
+  <title>Harrison Xie · AI Engineer</title>
+  <meta name="description" content="Hongyu (Harrison) Xie, a forward-deployed AI engineer in Beijing. Projects, experience and publications in AI engineering and bioinformatics.">
+  <link rel="canonical" href="https://realityjunky.github.io/">
+  <link rel="icon" href="assets/hx.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const page = document.documentElement;
+      page.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      page.dataset.accent = localStorage.getItem("accent") || "coral";
+    } catch {}
+  </script>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-hx" viewBox="0 0 85 56"><path fill="currentColor" stroke="none" d="M4 0h5q4 0 4 4v14q0 4 4 4h5q4 0 4-4V4q0-4 4-4h5q4 0 4 4v48q0 4-4 4h-5q-4 0-4-4V38q0-4-4-4h-5q-4 0-4 4v14q0 4-4 4H4q-4 0-4-4V4Q0 0 4 0ZM49 0h6q4 0 4 4v8q0 4 4 4h4q4 0 4-4V4q0-4 4-4h6q4 0 4 4v12q0 4-4 4h-3q-4 0-4 4v8q0 4 4 4h3q4 0 4 4v12q0 4-4 4h-6q-4 0-4-4v-8q0-4-4-4h-4q-4 0-4 4v8q0 4-4 4h-6q-4 0-4-4V40q0-4 4-4h3q4 0 4-4v-8q0-4-4-4h-3q-4 0-4-4V4Q45 0 49 0Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-4 7-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m0 6a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(.5 1) scale(.96)"/></symbol>
+    <symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h12M9 2v3m4 0C11 12 8 15 3 18m2-9c1 2 3 5 6 7m1 5 5-12 5 12m-8-4h6"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3m-9 0v14M17 7v14"/></symbol>
+    <symbol id="i-degree" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM6 12v5q6 5 12 0v-5m4-2v7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><path d="M5 20v-3H4q-2 0-2-2V5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9zM10 8a2 2 0 1 1 3 1.7l-1 .8m0 3h.01"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="identity" href="#top">Harrison Xie</a>
-      <nav aria-label="Main navigation">
-        <a href="#badger">Badger</a>
-        <a href="#primevo">PrimEvo</a>
-        <a class="github" href="https://github.com/realityjunky">GitHub <span aria-hidden="true">↗</span></a>
+
+  <header class="bar">
+    <div class="frame toolbar">
+      <a class="brand" href="#top" aria-label="Home"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> View CV</a>
       </nav>
+      <button type="button" id="search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> <span>Search…</span><kbd id="modifier">⌘</kbd><kbd>K</kbd>
+      </button>
+      <button type="button" id="accent" role="switch" aria-checked="true" aria-label="Coral accent" title="Toggle accent color"></button>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-layout">
-        <div class="hero-copy">
-          <h1 id="hero-title">Workflow systems<br class="wide-only"> and semantic data<span>.</span></h1>
-          <p>I build tools for agent-assisted work and research data, with explicit human decisions and a record of how each result was produced.</p>
-        </div>
-        <nav class="work-index" aria-label="Selected work">
-          <p class="eyebrow">Selected work</p>
-          <a href="#badger">
-            <span><strong>Badger</strong><small>Agent workflow engine</small></span>
-            <span class="index-arrow" aria-hidden="true">↘</span>
-          </a>
-          <a href="#primevo">
-            <span><strong>PrimEvo</strong><small>Research data semantic layer</small></span>
-            <span class="index-arrow" aria-hidden="true">↘</span>
-          </a>
-        </nav>
+  <main id="main" class="frame">
+    <div class="cv-only">
+      <h1>Hongyu (Harrison) Xie</h1>
+      <p class="job">Forward-deployed AI engineer <span>Beijing, China</span></p>
+      <p class="contact"><a href="mailto:1262695860@qq.com">1262695860@qq.com</a> · <a href="https://github.com/realityjunky">github.com/realityjunky</a> · <a href="https://realityjunky.github.io/">realityjunky.github.io</a></p>
+      <p>I work alongside research and medical teams to turn expert procedures into software. At HUGO Biotechnology, I lead projects from the first interviews with domain experts through deployment. I previously developed algorithms for cancer screening and molecular residual disease testing.</p>
+      <h2>Technical skills</h2>
+      <dl>
+        <dt>AI engineering</dt><dd>Agent workflows, context engineering, MCP, retrieval-augmented generation, model quantization and offline deployment</dd>
+        <dt>Software &amp; data</dt><dd>Python, TypeScript, JavaScript, C++, R, PostgreSQL, SQLAlchemy, Docker, Linux, Git, OWL, SPARQL, SHACL</dd>
+        <dt>Applied ML</dt><dd>PyTorch, PyMC, NumPyro, JAX, Bayesian statistics, diffusion models and protein language models</dd>
+      </dl>
+    </div>
+    <div class="cover" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></div>
+    <section class="profile" aria-label="Profile">
+      <img src="assets/harrison-xie.png" width="160" height="160" alt="" fetchpriority="high">
+      <div class="identity">
+        <p class="handle">Hongyu Xie <span>//</span> @realityjunky</p>
+        <h1>Harrison Xie <svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg></h1>
+        <p class="role">Forward-deployed AI engineer</p>
       </div>
     </section>
 
-    <article class="project shell" id="badger" aria-labelledby="badger-title">
-      <header class="project-intro">
-        <div>
-          <p class="eyebrow project-label">Workflow engineering</p>
-          <h2 id="badger-title">Badger</h2>
-        </div>
-        <div class="project-description">
-          <p>Badger turns Markdown Skills into versioned workflow packages that agents and people can run together. The workflow defines what happens next, which artifacts move between steps, and where a person must make a decision.</p>
-          <div class="link-row">
-            <a class="action" href="https://github.com/realityjunky/Badger">Source code <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/realityjunky/Badger/blob/main/docs/badger-workflow-manual.html">Workflow manual <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </header>
-
-      <div class="architecture" aria-label="Badger architecture">
-        <div><h3>Creator</h3><p>Builds a package from an agreed workflow plan and pinned source Skills.</p></div>
-        <div><h3>WorkflowRuntime</h3><p>Owns run state, validates evidence and records transitions so work can resume.</p></div>
-        <div><h3>Dashboard &amp; MCP</h3><p>Agents prepare work through MCP. Signed-in people review artifacts and answer gates.</p></div>
+    <section class="overview" aria-label="Contact details">
+      <p class="intro"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span>I build <strong>AI tools</strong> for <strong>research teams</strong>.</span></p>
+      <div class="contact-grid">
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Beijing%2C%20China">Beijing, China</a> <span class="muted">// UTC+8</span></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span id="local-time">China Standard Time</span><span class="muted" id="difference"></span></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><a href="mailto:1262695860@qq.com?subject=Let%E2%80%99s%20talk">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><a id="email" href="mailto:1262695860@qq.com">1262695860@qq.com</a>
+          <button id="copy" type="button" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><a href="https://realityjunky.github.io/">realityjunky.github.io</a></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg></span><span>Chinese <span class="muted">//</span> English</span></p>
       </div>
+    </section>
 
-      <section class="workflow panel" id="cq-workflow" aria-labelledby="cq-title">
-        <header class="panel-heading">
-          <div>
-            <h3 id="cq-title">Competency Questions Generation</h3>
-            <p>A competency question states what an ontology needs to answer. This workflow takes a reviewed batch of those questions through term modeling, then checks an existing release or builds a standalone ontology.</p>
-          </div>
-          <a class="text-link diagram-link" href="cq-workflow.html">Explore the diagram <span aria-hidden="true">↗</span></a>
-        </header>
+    <nav class="links" aria-label="Profile links">
+      <a href="https://github.com/realityjunky">
+        <span class="logo git"><svg class="github-icon" aria-hidden="true"><use href="assets/stack.svg#github"/></svg></span>
+        <span>GitHub<small>realityjunky</small></span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
+      </a>
+      <a href="Harrison-Xie-CV.pdf" download>
+        <span class="logo pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></span>
+        <span>CV<small>Download PDF</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a href="#publications">
+        <span class="logo papers"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span>Research<small>Papers &amp; patents</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </nav>
 
-        <h4 class="eyebrow flow-label">Shared requirements</h4>
-        <ol class="stages shared" role="list">
-          <li><details><summary><span class="stage-number" aria-label="Stage 1">01</span><span class="stage-name">Formulate</span></summary><p>Draft questions from declared sources. Review candidate decisions and English wording, then prepare the accepted batch.</p></details></li>
-          <li><details><summary><span class="stage-number" aria-label="Stage 2">02</span><span class="stage-name">Atomize</span></summary><p>Split each question into atomic questions and record how to recombine their answers.</p></details></li>
-          <li><details><summary><span class="stage-number" aria-label="Stage 3">03</span><span class="stage-name">Extract terms</span></summary><p>Propose explicit and implied classes, properties and named entities for each atomic question.</p></details></li>
-          <li><details><summary><span class="stage-number" aria-label="Stage 4">04</span><span class="stage-name">Identify terms</span></summary><p>Remove modeling artifacts and recategorize named entities. A scoped skip can carry reviewed extraction into the portable route.</p></details></li>
-          <li><details><summary><span class="stage-number" aria-label="Stage 5">05</span><span class="stage-name">Refine terms</span></summary><p>Merge equivalent concepts and harmonize names across the batch to produce the requirements.</p></details></li>
-        </ol>
-
-        <div class="decision"><span aria-hidden="true">↓</span><strong>Engineer chooses the destination</strong></div>
-
-        <div class="branches">
-          <section class="branch audit" aria-labelledby="audit-title">
-            <h4 id="audit-title">Release audit</h4>
-            <p>All four term stages must run and have current recorded approvals.</p>
-            <ol class="stages" start="6" role="list">
-              <li><details open><summary><span class="stage-number" aria-label="Stage 6">06</span><span class="stage-name">Audit coverage</span></summary><p>Compare required terms with the selected Semantic Release and proposed workbook entries. Report coverage and gaps for each question.</p></details></li>
-            </ol>
-          </section>
-          <section class="branch portable" aria-labelledby="portable-title">
-            <h4 id="portable-title">Portable ontology</h4>
-            <p>Starts from the reviewed requirements.</p>
-            <ol class="stages" start="7" role="list">
-              <li><details><summary><span class="stage-number" aria-label="Stage 7">07</span><span class="stage-name">Draft axioms</span></summary><p>State the class and property relationships the ontology needs to assert.</p></details></li>
-              <li><details><summary><span class="stage-number" aria-label="Stage 8">08</span><span class="stage-name">Draft tests</span></summary><p>Derive tests from the questions and requirements in a separate context so they can check the axiom design independently.</p></details></li>
-              <li><details><summary><span class="stage-number" aria-label="Stage 9">09</span><span class="stage-name">Generate ontology</span></summary><p>Generate an OWL candidate with question references and provenance. The engineer approves the exact baseline and offline check scope.</p></details></li>
-              <li><details><summary><span class="stage-number" aria-label="Stage 10">10</span><span class="stage-name">Check and correct</span></summary><p>Run the approved offline checks and apply bounded repairs. The verdict records which checks ran and which findings remain open.</p></details></li>
-            </ol>
-          </section>
-        </div>
-
-        <p class="review-note"><strong>Review and rework.</strong> The engineer authorizes recording each term review against its current artifact. An authorized send-back opens a new Attempt and supersedes the affected evidence.</p>
-      </section>
-    </article>
-
-    <article class="project shell primevo" id="primevo" aria-labelledby="primevo-title">
-      <header class="project-intro">
+    <section id="about">
+      <h2>About</h2>
+      <ul class="bullets">
+        <li>I’m a <strong>forward-deployed AI engineer</strong> at HUGO Biotechnology in Beijing. I sit down with researchers and medical teams to understand how they work, then build software with them.</li>
+        <li>I built <a href="#badger">Badger</a> so experts can write down a procedure, run it with an AI agent and review the decisions along the way.</li>
+        <li>I lead <a href="#primevo">PrimEvo</a> across four departments. We’re giving researchers a shared vocabulary for querying their data.</li>
+        <li>Before AI engineering, I worked on <strong>cancer screening</strong> and built a Bayesian model to separate real mutations from sequencing noise.</li>
+        <li>I started in chemical engineering. For my master’s, I worked on a miniature device for measuring cholesterol.</li>
+      </ul>
+      <nav class="questions" aria-label="Explore my work">
+        <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> Got questions?</a>
         <div>
-          <p class="eyebrow project-label">Research data architecture</p>
-          <h2 id="primevo-title">PrimEvo</h2>
+          <a href="#projects">What am I building?</a>
+          <a href="#experience">How did I get here?</a>
+          <a href="#stack">What tools do I use?</a>
         </div>
-        <div class="project-description">
-          <p>PrimEvo adds a semantic layer to research data in PostgreSQL. A versioned ontology and its mappings define shared terms, while the Semantic Gateway executes queries against a selected release and returns typed results with provenance.</p>
-        </div>
-      </header>
+      </nav>
+    </section>
 
-      <section class="panel semantic-panel" aria-labelledby="semantic-title">
-        <header class="panel-heading">
-          <div>
-            <h3 id="semantic-title">From source data to a traceable answer</h3>
-            <p>PostgreSQL remains the authority for research facts. The ontology release governs their meaning and which questions the query layer can answer.</p>
-          </div>
-        </header>
-        <ol class="semantic-flow" role="list">
-          <li><strong>Review and publish</strong><span>Compile vocabulary, mappings and checks from a pinned Ontology Snapshot.</span></li>
-          <li><strong>Resolve and validate</strong><span>Resolve terms from the selected release and validate a canonical query plan in the Semantic Gateway.</span></li>
-          <li><strong>Execute and trace</strong><span>Run the plan against the selected backend and return a typed page with provenance and revision context.</span></li>
-        </ol>
-        <dl class="backends">
-          <div><dt>Direct SQL</dt><dd>The default path queries PostgreSQL through the released mappings.</dd></div>
-          <div><dt>Ontop</dt><dd>Virtual RDF translates graph queries over PostgreSQL at read time.</dd></div>
-          <div><dt>Fuseki / TDB2</dt><dd>Materialized RDF queries a graph projection built from a pinned data revision.</dd></div>
-        </dl>
-        <p class="backend-note">The RDF adapters were checked against Direct SQL on a pinned synthetic test corpus.</p>
-      </section>
-
-      <div class="case-note">
-        <div>
-          <p class="eyebrow">Illustrative competency question</p>
-          <p class="question">“What sample type was recorded for this research sample?”</p>
-        </div>
-        <p>Badger’s CQ workflow can turn the question into explicit vocabulary requirements. In PrimEvo, a released mapping connects the sample-type term to stored data, and the query response carries the release and data revision behind the answer.</p>
+    <section class="activity" aria-label="GitHub contributions in 2026">
+      <div class="calendar" tabindex="0" role="img" aria-label="659 contributions on GitHub in 2026 through December 22"></div>
+      <div class="caption">
+        <a href="https://github.com/realityjunky?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">659 contributions on <u>GitHub</u> · Jan – Dec 22, 2026</a>
+        <span class="legend">Less <i></i><i></i><i></i><i></i><i></i> More</span>
       </div>
-    </article>
+    </section>
+
+    <section id="stack">
+      <h2>Stack</h2>
+      <ul class="tools">
+        <li><svg aria-hidden="true" class="tech-python"><use href="assets/stack.svg#python"/></svg><span>Python</span></li>
+        <li><svg aria-hidden="true" class="tech-pytorch"><use href="assets/stack.svg#pytorch"/></svg><span>PyTorch</span></li>
+        <li><svg aria-hidden="true" class="tech-jax"><use href="assets/stack.svg#jax"/></svg><span>JAX</span></li>
+        <li><svg aria-hidden="true" class="tech-r"><use href="assets/stack.svg#r"/></svg><span>R</span></li>
+        <li><svg aria-hidden="true" class="tech-cplusplus"><use href="assets/stack.svg#cplusplus"/></svg><span>C++</span></li>
+        <li><svg aria-hidden="true" class="tech-postgresql"><use href="assets/stack.svg#postgresql"/></svg><span>PostgreSQL</span></li>
+        <li><svg aria-hidden="true" class="tech-sqlalchemy"><use href="assets/stack.svg#sqlalchemy"/></svg><span>SQLAlchemy</span></li>
+        <li><svg aria-hidden="true" class="tech-typescript"><use href="assets/stack.svg#typescript"/></svg><span>TypeScript</span></li>
+        <li><svg aria-hidden="true" class="tech-javascript"><use href="assets/stack.svg#javascript"/></svg><span>JavaScript</span></li>
+        <li><svg aria-hidden="true" class="tech-docker"><use href="assets/stack.svg#docker"/></svg><span>Docker</span></li>
+        <li><svg aria-hidden="true" class="tech-linux"><use href="assets/stack.svg#linux"/></svg><span>Linux</span></li>
+        <li><svg aria-hidden="true" class="tech-git"><use href="assets/stack.svg#git"/></svg><span>Git</span></li>
+        <li><svg aria-hidden="true" class="tech-github"><use href="assets/stack.svg#github"/></svg><span>GitHub</span></li>
+        <li><svg aria-hidden="true" class="tech-markdown"><use href="assets/stack.svg#markdown"/></svg><span>Markdown</span></li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects<sup>(2)</sup></h2>
+      <div class="project-grid">
+        <article id="badger">
+          <a href="https://github.com/realityjunky/Badger">
+            <div class="poster" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M10 4 21 10h22L54 4l7 9-5 12 4 12-22 23H26L4 37l4-12-5-12Z"/>
+                <path fill="#211e1d" d="m12 12 6 2-7 6zm40 0 1 8-7-6zM9 34l18-20-5 22 2 13zm46 0L37 14l5 22-2 13zM25 49h14l-4 7h-6z"/>
+                <path d="M15 30h5v4h-5zm29 0h5v4h-5z"/>
+              </svg>Badger
+            </div>
+            <h3>Badger <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></h3>
+          </a>
+          <p>Open-source workflow engine for AI agents</p>
+          <div class="tags"><span>Markdown</span><span>MCP</span><span>Human review</span></div>
+        </article>
+        <article id="primevo">
+          <div class="poster" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6">
+              <path d="M7 45C27 45 21 19 40 19h17M7 19h12c20 0 15 26 38 26"/>
+              <g stroke="#c2e6ff" stroke-width="3"><path d="M11 26v12m8-12v9m26-6v9m8-12v12"/></g>
+            </svg>PrimEvo
+          </div>
+          <h3>PrimEvo</h3>
+          <p>A shared vocabulary for research data</p>
+          <div class="tags"><span>PostgreSQL</span><span>OWL</span><span>MCP</span></div>
+        </article>
+      </div>
+      <div class="project-action" id="cq-workflow">
+        <a href="cq-workflow.html">Explore Badger’s CQ workflow <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section id="experience" class="timeline">
+      <h2>Experience</h2>
+      <article class="entry" id="hugo">
+        <h3><span aria-hidden="true">HU</span>HUGO Biotechnology</h3>
+        <details open>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <span>AI Engineer<small>Beijing, China <span>May 2025 – Present</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>Lead <strong>PrimEvo</strong> across four departments, coordinating 10 to 15 people. I developed the client and server and defined how applications query research data through a shared ontology. We’ve completed three of four components.</li>
+            <li>Built <a href="https://github.com/realityjunky/Badger">Badger</a>, an open-source workflow engine that turns expert procedures into versioned steps with human review.</li>
+            <li>Delivered <strong>ReportReview</strong>, an offline system that applies hospital-specific rules to report interpretation. I compared language models and hardware for accuracy, speed and cost.</li>
+            <li>Built an internal AI platform with role-based access, document retrieval and audit logs. I led cross-department discussions on data safety and drafted guidelines for using research data with AI.</li>
+          </ul>
+        </details>
+        <div class="tags"><span>AI agents</span><span>MCP</span><span>RAG</span><span>OWL</span><span>PostgreSQL</span></div>
+      </article>
+      <article class="entry" id="precision">
+        <h3><span aria-hidden="true">PS</span>Precision Scientific</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
+            <span>Senior Bioinformatics Engineer<small>Beijing, China <span>Mar 2022 – May 2025</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>Developed a Bayesian model to filter noise from point mutation calls. I validated it on clinical data, accelerated it with JAX on GPUs and deployed it to production.</li>
+            <li>Worked on a generative model for proteins using diffusion and protein language models.</li>
+          </ul>
+        </details>
+        <div class="tags"><span>PyMC</span><span>NumPyro</span><span>JAX</span><span>Diffusion models</span></div>
+      </article>
+      <div class="cv-only continuation">Hongyu (Harrison) Xie <span>Experience continued</span></div>
+      <article class="entry" id="genecast">
+        <h3><span aria-hidden="true">G</span>Genecast Biotechnology</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
+            <span>Senior Bioinformatics Engineer<small>Beijing, China <span>Jun 2018 – Mar 2022</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>Co-led a three-person team developing a cancer screening method that combined several types of cell-free DNA data. I built the processing pipelines and classifier.</li>
+            <li>Led algorithm development and validation for a molecular residual disease test, from error correction through product launch.</li>
+          </ul>
+          <p class="related">Related studies include <a href="https://doi.org/10.1158/1078-0432.CCR-21-3044">LUNGCA-1</a> and <a href="https://doi.org/10.1038/s41467-023-41774-w">whole-methylome analysis for cancer detection</a>.</p>
+        </details>
+        <div class="tags"><span>cfDNA</span><span>Multi-omics</span><span>MRD</span></div>
+      </article>
+      <article class="entry" id="capitalbio">
+        <h3><span aria-hidden="true">CB</span>CapitalBio</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
+            <span>Research Scientist<small>Beijing, China <span>May 2015 – Jun 2018</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>Led a three-person team studying cell-free DNA for cancer screening. My work spanned project scoping, laboratory research and bioinformatics.</li>
+          </ul>
+        </details>
+        <div class="tags"><span>Cancer screening</span><span>Bioinformatics</span></div>
+      </article>
+      <article class="entry" id="microdevice">
+        <h3><span aria-hidden="true">M</span>MicroDevice Engineering</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
+            <span>Microfluidics R&amp;D Engineer<small>Michigan, USA <span>Dec 2013 – Feb 2015</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>Continued my graduate research on a miniature cholesterol detector for point-of-care testing.</li>
+          </ul>
+        </details>
+        <div class="tags"><span>Microfluidics</span><span>Medical devices</span></div>
+      </article>
+    </section>
+
+    <section id="education" class="timeline">
+      <h2>Education</h2>
+      <article class="entry" id="mtu">
+        <h3><span aria-hidden="true">MT</span>Michigan Technological University</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span>
+            <span>M.S. in Chemical Engineering<small>Michigan, USA <span>2010 – 2013</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>My graduate work focused on microfluidics and point-of-care devices.</li>
+          </ul>
+        </details>
+      </article>
+      <article class="entry" id="wisconsin">
+        <h3><span aria-hidden="true">W</span>University of Wisconsin–Madison</h3>
+        <details>
+          <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span>
+            <span>B.S. in Chemical Engineering<small>Wisconsin, USA <span>2006 – 2010</span></small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <ul class="bullets">
+            <li>I studied chemical engineering in Madison before moving to Michigan for graduate research.</li>
+          </ul>
+        </details>
+      </article>
+    </section>
+
+    <section id="publications">
+      <h2>Publications &amp; patents</h2>
+      <a class="paper" href="https://doi.org/10.1016/j.jmoldx.2024.10.002">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span>A systematic method to detect next-generation sequencing-based microsatellite instability in plasma cell-free DNA (plasmaMSI)<small data-doi="10.1016/j.jmoldx.2024.10.002">The Journal of Molecular Diagnostics · 2025</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
+      </a>
+      <a class="paper" href="https://doi.org/10.3791/51696">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span>Development of a 3D graphene electrode dielectrophoretic device<small data-doi="10.3791/51696">Journal of Visualized Experiments · 2014</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
+      </a>
+      <div class="paper">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+        <span>Chinese patents<small>ZL 2021 1 0645857.9 &nbsp;·&nbsp; ZL 2021 1 0039459.2</small></span>
+      </div>
+    </section>
   </main>
 
-  <footer class="shell footer">
-    <span>Harrison Xie</span>
-    <a class="text-link" href="https://github.com/realityjunky">GitHub <span aria-hidden="true">↗</span></a>
+  <footer class="frame">
+    <a class="signoff" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+    <p>Want to talk about AI in research? <a href="mailto:1262695860@qq.com">Get in touch.</a></p>
+    <nav aria-label="Contact">
+      <a href="https://github.com/realityjunky" aria-label="GitHub"><svg class="github-icon" aria-hidden="true"><use href="assets/stack.svg#github"/></svg></a>
+      <a href="mailto:1262695860@qq.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a href="Harrison-Xie-CV.pdf" aria-label="View CV"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></a>
+    </nav>
   </footer>
+
+  <a class="back" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <div class="toast" role="status"></div>
+  <dialog id="palette" aria-label="Search portfolio">
+    <div class="search-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" aria-label="Search pages and commands" placeholder="Search projects, experience, actions…" autocomplete="off" autofocus>
+      <button type="button" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Search results">
+      <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> Home</a>
+      <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> About</a>
+      <a href="#stack"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Stack</a>
+      <a href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> Projects</a>
+      <a href="#badger"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
+      <a href="#primevo"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> Experience</a>
+      <a href="#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> Education</a>
+      <a href="#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Publications &amp; patents</a>
+      <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> View CV</a>
+      <a href="https://github.com/realityjunky"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> GitHub</a>
+      <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email Harrison</a>
+      <button type="button" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy email address</button>
+      <button type="button" data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Toggle dark mode</button>
+      <p hidden>No matches found.</p>
+    </nav>
+    <div class="key-help"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span>Navigate <kbd>↑</kbd> <kbd>↓</kbd> &nbsp; Go <kbd>↵</kbd> &nbsp; Close <kbd>Esc</kbd></span></div>
+  </dialog>
 </body>
 </html>
