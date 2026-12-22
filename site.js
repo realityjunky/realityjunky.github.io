@@ -237,12 +237,15 @@ function renderContributions() {
   });
 
   const count = contributions.reduce((sum, day) => sum + day.count, 0);
-  const total = isChinese() ? `GitHub 贡献 ${count} 次` : `${count} contribution${count === 1 ? "" : "s"} on GitHub`;
+  const formatted = count.toLocaleString(page.lang);
+  const total = isChinese() ? `过去一年在 GitHub 上贡献了 ${formatted} 次`
+    : `${formatted} contribution${count === 1 ? "" : "s"} in the last year`;
   const format = new Intl.DateTimeFormat(page.lang, { dateStyle: "medium", timeZone: "UTC" });
   const range = format.formatRange(first, last);
   const notice = calendarStatus === "cached" ? (isChinese() ? "（缓存）" : " (cached)") : "";
-  contributionLink.textContent = `${total} · ${range}${notice}`;
-  calendar.setAttribute("aria-label", contributionLink.textContent);
+  contributionLink.textContent = total + notice;
+  contributionLink.title = `GitHub · ${range}`;
+  calendar.setAttribute("aria-label", `${total} · ${range}${notice}`);
   calendar.hidden = false;
   calendar.innerHTML = `<svg viewBox="0 0 ${width} 120" aria-hidden="true">${marks.join("")}</svg>`;
   document.querySelector(".legend").hidden = false;

@@ -304,17 +304,43 @@ kbd { display: inline-block; padding: 0 .25rem; min-width: 1.25rem; border-radiu
 .calendar:empty { height: clamp(7rem, 16vw, 8rem); }
 .calendar svg { display: block; direction: ltr; width: 100%; min-width: 40rem; }
 .calendar text { font: 14px var(--sans); fill: var(--ink); }
-.calendar rect { fill: var(--cell); }
+.activity {
+  --cell: #eff2f5;
+  --level-1: #ffb294;
+  --level-2: #ff815e;
+  --level-3: #e34e2c;
+  --level-4: #98250f;
+  --cell-edge: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+[data-theme="dark"] .activity {
+  --cell: #181d24;
+  --level-1: #80331e;
+  --level-2: #b84b29;
+  --level-3: #f5754d;
+  --level-4: #ffb694;
+}
+[data-accent="mono"] .activity {
+  --level-1: #b2b7c0;
+  --level-2: #828996;
+  --level-3: #545b69;
+  --level-4: #252933;
+}
+[data-theme="dark"][data-accent="mono"] .activity {
+  --level-1: #515864;
+  --level-2: #858b97;
+  --level-3: #b0b7c1;
+  --level-4: #f4f5f7;
+}
+.calendar rect { fill: var(--cell); stroke: var(--cell-edge); rx: 2px; }
 .calendar rect:hover { stroke: var(--ink); }
-.calendar, .legend { --cell: color-mix(in srgb, var(--accent) 5%, var(--page)); }
-[data-level="1"], .legend i:nth-of-type(2) { --cell: var(--line); }
-[data-level="2"], .legend i:nth-of-type(3) { --cell: color-mix(in srgb, var(--accent) 38%, var(--page)); }
-[data-level="3"], .legend i:nth-of-type(4) { --cell: color-mix(in srgb, var(--accent) 62%, var(--page)); }
-[data-level="4"], .legend i:nth-of-type(5) { --cell: var(--accent); }
+.calendar [data-level="1"], .legend i:nth-of-type(2) { --cell: var(--level-1); }
+.calendar [data-level="2"], .legend i:nth-of-type(3) { --cell: var(--level-2); }
+.calendar [data-level="3"], .legend i:nth-of-type(4) { --cell: var(--level-3); }
+.calendar [data-level="4"], .legend i:nth-of-type(5) { --cell: var(--level-4); }
 .caption, .legend { display: flex; justify-content: space-between; gap: .25rem; align-items: center; }
 .caption { padding: .2rem .75rem .625rem; color: var(--muted); }
 .caption a { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
-.legend i { display: block; height: .6875rem; width: .6875rem; background: var(--cell); }
+.legend i { display: block; height: .6875rem; width: .6875rem; background: var(--cell); border: 1px solid var(--cell-edge); border-radius: 2px; }
 
 .stack-title { position: relative; }
 #pause-stack { display: none; position: absolute; top: 0; bottom: 0; right: .5rem; width: 2rem; color: var(--muted); }
