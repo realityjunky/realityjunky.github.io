@@ -170,41 +170,104 @@ document.addEventListener("keydown", event => {
   }
 });
 
-function renderContributions() {
-  const year = 2026;
-  const firstDay = Date.UTC(year, 0, 1);
-  const firstWeekday = new Date(firstDay).getUTCDay();
-  const counts = Array(365).fill(0);
-  const firstContribution = Date.parse("2026-07-07");
-  const dailyCounts = [
-    2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 5, 4, 9,
-    6, 9, 6, 4, 20, 8, 0, 0, 4, 2, 15, 8, 1, 1, 0, 0, 1, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 3, 54, 64, 67, 121, 52, 0, 7, 15, 6, 9, 7, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 3, 0, 0, 0, 31, 12, 14, 7,
-    0, 0, 2, 4, 6, 5, 1, 0, 0, 3, 0, 0, 4, 7, 1, 0, 1, 6,
-    8, 6, 4, 1, 0, 7, 3
-  ];
-  counts.splice((firstContribution - firstDay) / 86400000, dailyCounts.length, ...dailyCounts);
-  const marks = counts.map((count, day) => {
-    const date = new Date(firstDay + day * 86400000);
-    const column = Math.floor((day + firstWeekday) / 7);
-    const left = column * 14;
-    const top = 24 + date.getUTCDay() * 14;
-    const level = Math.ceil(count / 31);
-    const month = isChinese() ? (date.getUTCMonth() + 1) + "月" : date.toUTCString().slice(8, 11);
-    const label = date.getUTCDate() === 1 ? `<text x="${left}" y="15">${month}</text>` : "";
-    const total = isChinese() ? count + " 次贡献" : count + (count === 1 ? " contribution" : " contributions");
-    return label + `<rect x="${left}" y="${top}" width="11" height="11" data-level="${level}">
-      <title>${date.toISOString().slice(0, 10)} · ${total}</title></rect>`;
-  });
-  const calendar = document.querySelector(".calendar");
-  calendar.innerHTML = '<svg viewBox="0 0 740 120" aria-hidden="true">' + marks.join("") + '</svg>';
-  calendar.scrollLeft = calendar.scrollWidth;
+const calendar = document.querySelector(".calendar");
+const contributionLink = document.querySelector(".activity a");
+const contributionCache = "realityjunky:contributions";
+const refreshPeriod = 15 * 60 * 1000;
+let contributions = [];
+let lastAttempt = 0;
+let calendarStatus = "loading";
+let refreshTimer;
+
+function validateCalendar(days) {
+  if (!Array.isArray(days) || days.length < 365 || days.length > 372) {
+    throw new Error("Incomplete contribution calendar");
+  }
+  let previous;
+  for (const { date, count, level } of days) {
+    const time = Date.parse(date);
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date ||
+        (previous !== undefined && time - previous !== 86400000) ||
+        !Number.isSafeInteger(count) || count < 0 ||
+        !Number.isInteger(level) || level < 0 || level > 4) {
+      throw new Error("Invalid contribution data");
+    }
+    previous = time;
+  }
+  return days;
 }
+
+function renderContributions() {
+  if (!contributions.length) {
+    calendar.hidden = calendarStatus === "unavailable";
+    calendar.setAttribute("aria-label", isChinese() ? "正在加载贡献记录" : "Loading contributions");
+    contributionLink.textContent = isChinese() ? "在 GitHub 上查看贡献记录" : "View contributions on GitHub";
+    return;
+  }
+
+  const first = new Date(contributions[0].date);
+  const last = new Date(contributions.at(-1).date);
+  const offset = first.getUTCDay();
+  const width = Math.ceil((offset + contributions.length) / 7) * 14 - 3;
+  const marks = contributions.map(({ date, count, level }, index) => {
+    const day = new Date(date);
+    const left = Math.floor((offset + index) / 7) * 14;
+    const top = 24 + day.getUTCDay() * 14;
+    const month = isChinese() ? (day.getUTCMonth() + 1) + "月" : day.toUTCString().slice(8, 11);
+    const label = day.getUTCDate() === 1 && width - left >= 30
+      ? `<text x="${left}" y="15">${month}</text>` : "";
+    const daily = isChinese() ? count + " 次贡献" : count + (count === 1 ? " contribution" : " contributions");
+    return label + `<rect x="${left}" y="${top}" width="11" height="11" data-level="${level}">
+      <title>${date} · ${daily}</title></rect>`;
+  });
+
+  const count = contributions.reduce((sum, day) => sum + day.count, 0);
+  const total = isChinese() ? `GitHub 贡献 ${count} 次` : `${count} contribution${count === 1 ? "" : "s"} on GitHub`;
+  const format = new Intl.DateTimeFormat(page.lang, { dateStyle: "medium", timeZone: "UTC" });
+  const range = format.formatRange(first, last);
+  const notice = calendarStatus === "cached" ? (isChinese() ? "（缓存）" : " (cached)") : "";
+  contributionLink.textContent = `${total} · ${range}${notice}`;
+  calendar.setAttribute("aria-label", contributionLink.textContent);
+  calendar.hidden = false;
+  calendar.innerHTML = `<svg viewBox="0 0 ${width} 120" aria-hidden="true">${marks.join("")}</svg>`;
+  document.querySelector(".legend").hidden = false;
+}
+
+async function refreshContributions() {
+  if (document.hidden) return;
+  clearTimeout(refreshTimer);
+  const remaining = refreshPeriod - (Date.now() - lastAttempt);
+  if (remaining > 0) {
+    refreshTimer = setTimeout(refreshContributions, remaining);
+    return;
+  }
+  lastAttempt = Date.now();
+  refreshTimer = setTimeout(refreshContributions, refreshPeriod);
+  try {
+    const response = await fetch("https://github-contributions-api.jogruber.de/v4/realityjunky?y=last", {
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error("Contribution feed unavailable");
+    const data = await response.json();
+    contributions = validateCalendar(data.contributions);
+    calendarStatus = "ready";
+    try { localStorage.setItem(contributionCache, JSON.stringify(contributions)); } catch {}
+  } catch {
+    calendarStatus = contributions.length ? "cached" : "unavailable";
+  }
+  renderContributions();
+}
+
+try {
+  const saved = localStorage.getItem(contributionCache);
+  if (saved) {
+    contributions = validateCalendar(JSON.parse(saved));
+    calendarStatus = "cached";
+  }
+} catch {}
+refreshContributions();
+document.addEventListener("visibilitychange", refreshContributions);
+
 const translations = [...document.querySelectorAll("[data-zh]")].map(element => ({
   element, english: element.textContent, chinese: element.dataset.zh
 }));
