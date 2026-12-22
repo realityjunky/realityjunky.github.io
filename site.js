@@ -6,6 +6,8 @@ const navigation = document.querySelector("#navigation");
 const theme = document.querySelector("#theme");
 const accent = document.querySelector("#accent");
 const cover = document.querySelector(".cover");
+const languageButtons = document.querySelectorAll("#language button");
+const isChinese = () => page.lang === "zh-CN";
 
 cover.addEventListener("pointermove", event => {
   const bounds = cover.getBoundingClientRect();
@@ -52,12 +54,16 @@ function updateClock() {
   const minutes = 480 + now.getTimezoneOffset();
   const hours = Math.floor(Math.abs(minutes) / 60);
   const remainder = Math.abs(minutes) % 60;
-  const delta = (hours ? hours + "h " : "") + (remainder ? remainder + "m " : "");
+  const delta = (hours ? hours + (isChinese() ? " 小时" : "h ") : "") +
+    (remainder ? remainder + (isChinese() ? " 分钟" : "m ") : "");
   document.querySelector("#local-time").textContent = beijingTime.format(now);
-  document.querySelector("#difference").textContent = "// " +
-    (minutes ? delta + (minutes > 0 ? "ahead" : "behind") : "same time");
+  const difference = document.querySelector("#difference");
+  if (isChinese()) {
+    difference.textContent = "// " + (minutes ? (minutes > 0 ? "快 " : "慢 ") + delta : "无时差");
+  } else {
+    difference.textContent = "// " + (minutes ? delta + (minutes > 0 ? "ahead" : "behind") : "same time");
+  }
 }
-updateClock();
 setInterval(updateClock, 10000);
 
 const email = document.querySelector("#email");
@@ -66,11 +72,11 @@ let dismissToast;
 document.querySelector("#copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(email.textContent);
-    toast.textContent = "Email copied";
+    toast.textContent = isChinese() ? "邮箱地址已复制" : "Email copied";
   } catch {
     const selection = window.getSelection();
     selection.selectAllChildren(email);
-    toast.textContent = "Email selected. Press Copy.";
+    toast.textContent = isChinese() ? "已选中邮箱地址，请复制。" : "Email selected. Press Copy.";
   }
   clearTimeout(dismissToast);
   dismissToast = setTimeout(() => { toast.textContent = ""; }, 2200);
@@ -82,12 +88,15 @@ const experience = palette.querySelector('a[href="#experience"]');
 const employers = [...document.querySelectorAll("#experience .entry")].map(entry => {
   const link = experience.cloneNode(true);
   link.href = "#" + entry.id;
-  link.lastChild.textContent = " " + entry.querySelector("h3").lastChild.textContent;
+  link.lastElementChild.replaceWith(entry.querySelector("h3").lastChild.cloneNode(true));
   link.addEventListener("click", () => { entry.querySelector("details").open = true; });
   return link;
 });
 experience.after(...employers);
 const commands = [...palette.querySelectorAll("nav a, nav button")];
+const searchTerms = new Map(commands.map(command => [
+  command, (command.textContent + " " + (command.querySelector("[data-zh]")?.dataset.zh || "")).toLowerCase()
+]));
 let matches = commands;
 let selected = 0;
 
@@ -102,7 +111,7 @@ function selectCommand(index) {
 function filterCommands() {
   const term = query.value.toLowerCase().trim();
   matches = commands.filter(command => {
-    command.hidden = !command.textContent.toLowerCase().includes(term);
+    command.hidden = !searchTerms.get(command).includes(term);
     return !command.hidden;
   });
   palette.querySelector("p").hidden = matches.length > 0;
@@ -174,16 +183,47 @@ function renderContributions() {
     const left = column * 14;
     const top = 24 + date.getUTCDay() * 14;
     const level = Math.ceil(count / 31);
-    const label = date.getUTCDate() === 1
-      ? `<text x="${left}" y="15">${date.toUTCString().slice(8, 11)}</text>` : "";
+    const month = isChinese() ? (date.getUTCMonth() + 1) + "月" : date.toUTCString().slice(8, 11);
+    const label = date.getUTCDate() === 1 ? `<text x="${left}" y="15">${month}</text>` : "";
+    const total = isChinese() ? count + " 次贡献" : count + (count === 1 ? " contribution" : " contributions");
     return label + `<rect x="${left}" y="${top}" width="11" height="11" data-level="${level}">
-      <title>${date.toISOString().slice(0, 10)} · ${count} contribution${count === 1 ? "" : "s"}</title></rect>`;
+      <title>${date.toISOString().slice(0, 10)} · ${total}</title></rect>`;
   });
   const calendar = document.querySelector(".calendar");
   calendar.innerHTML = '<svg viewBox="0 0 740 120" aria-hidden="true">' + marks.join("") + '</svg>';
   calendar.scrollLeft = calendar.scrollWidth;
 }
-renderContributions();
+const translations = [...document.querySelectorAll("[data-zh]")].map(element => ({
+  element, english: element.textContent, chinese: element.dataset.zh
+}));
+const translatedAttributes = ["aria-label", "title", "placeholder", "content", "href"].flatMap(name =>
+  [...document.querySelectorAll(`[data-zh-${name}]`)].map(element => ({
+    element, name, english: element.getAttribute(name), chinese: element.getAttribute(`data-zh-${name}`)
+  }))
+);
+
+function setLanguage(language) {
+  page.lang = language;
+  for (const button of languageButtons) button.setAttribute("aria-pressed", button.lang === language);
+  for (const { element, english, chinese } of translations) {
+    element.textContent = isChinese() ? chinese : english;
+  }
+  for (const { element, name, english, chinese } of translatedAttributes) {
+    element.setAttribute(name, isChinese() ? chinese : english);
+  }
+  toast.textContent = "";
+  updateClock();
+  renderContributions();
+}
+
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    if (button.lang === page.lang) return;
+    setLanguage(button.lang);
+    try { localStorage.setItem("language", page.lang); } catch {}
+  });
+}
+setLanguage(page.lang);
 
 let collapsed = [];
 window.addEventListener("beforeprint", () => {

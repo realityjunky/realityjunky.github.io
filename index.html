@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harrison Xie · AI Engineer</title>
-  <meta name="description" content="Hongyu (Harrison) Xie, a forward-deployed AI engineer in Beijing. Projects, experience and publications in AI engineering and bioinformatics.">
+  <title data-zh="谢泓禹 · AI 工程师">Harrison Xie · AI Engineer</title>
+  <meta name="description" data-zh-content="谢泓禹（Harrison Xie），常驻北京的前沿部署 AI 工程师。这里收录了我在 AI 工程与生物信息学领域的项目、工作经历及论文。" content="Hongyu (Harrison) Xie, a forward-deployed AI engineer in Beijing. Projects, experience and publications in AI engineering and bioinformatics.">
   <link rel="canonical" href="https://realityjunky.github.io/">
   <link rel="icon" href="assets/hx.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,6 +14,7 @@
       const page = document.documentElement;
       page.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       page.dataset.accent = localStorage.getItem("accent") || "coral";
+      if (localStorage.getItem("language") === "zh-CN") page.lang = "zh-CN";
     } catch {}
   </script>
   <link rel="stylesheet" href="site.css">
@@ -47,106 +48,110 @@
     <symbol id="i-question" viewBox="0 0 24 24"><path d="M5 20v-3H4q-2 0-2-2V5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9zM10 8a2 2 0 1 1 3 1.7l-1 .8m0 3h.01"/></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
   </svg>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
 
   <header class="bar">
     <div class="frame toolbar">
-      <a class="brand" href="#top" aria-label="Home"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
-      <nav id="navigation" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> View CV</a>
+      <a class="brand" href="#top" aria-label="Home" data-zh-aria-label="首页"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+      <nav id="navigation" aria-label="Main" data-zh-aria-label="主导航">
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#experience" data-zh="工作经历">Experience</a>
+        <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
       </nav>
-      <button type="button" id="search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> <span>Search…</span><kbd id="modifier">⌘</kbd><kbd>K</kbd>
+      <div id="language" role="group" aria-label="Language" data-zh-aria-label="语言">
+        <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="zh-CN" aria-pressed="false" aria-label="简体中文">中文</button>
+      </div>
+      <button type="button" id="search" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> <span data-zh="搜索…">Search…</span><kbd id="modifier">⌘</kbd><kbd>K</kbd>
       </button>
-      <button type="button" id="accent" role="switch" aria-checked="true" aria-label="Coral accent" title="Toggle accent color"></button>
-      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button type="button" id="accent" role="switch" aria-checked="true" aria-label="Coral accent" data-zh-aria-label="珊瑚色主题" title="Toggle accent color" data-zh-title="切换主题色"></button>
+      <button type="button" id="theme" aria-label="Dark mode" data-zh-aria-label="深色模式" aria-pressed="false" title="Toggle dark mode" data-zh-title="切换深色模式"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-zh-aria-label="导航菜单"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </header>
 
   <main id="main" class="frame">
     <div class="cv-only">
-      <h1>Hongyu (Harrison) Xie</h1>
-      <p class="job">Forward-deployed AI engineer <span>Beijing, China</span></p>
+      <h1 data-zh="谢泓禹（Harrison Xie）">Hongyu (Harrison) Xie</h1>
+      <p class="job"><span data-zh="前沿部署 AI 工程师（FDE）">Forward-deployed AI engineer</span> <span data-zh="中国北京">Beijing, China</span></p>
       <p class="contact"><a href="mailto:1262695860@qq.com">1262695860@qq.com</a> · <a href="https://github.com/realityjunky">github.com/realityjunky</a> · <a href="https://realityjunky.github.io/">realityjunky.github.io</a></p>
-      <p>I work alongside research and medical teams to turn expert procedures into software. At HUGO Biotechnology, I lead projects from the first interviews with domain experts through deployment. I previously developed algorithms for cancer screening and molecular residual disease testing.</p>
-      <h2>Technical skills</h2>
+      <p data-zh="我和研发、医学团队一起，把专家的工作经验转化为软件。在予果生物，我负责从需求访谈到系统部署的全过程。此前，我主要从事肿瘤早筛和分子残留病检测的算法研发。">I work alongside research and medical teams to turn expert procedures into software. At HUGO Biotechnology, I lead projects from the first interviews with domain experts through deployment. I previously developed algorithms for cancer screening and molecular residual disease testing.</p>
+      <h2 data-zh="技术能力">Technical skills</h2>
       <dl>
-        <dt>AI engineering</dt><dd>Agent workflows, context engineering, MCP, retrieval-augmented generation, model quantization and offline deployment</dd>
-        <dt>Software &amp; data</dt><dd>Python, TypeScript, JavaScript, C++, R, PostgreSQL, SQLAlchemy, Docker, Linux, Git, OWL, SPARQL, SHACL</dd>
-        <dt>Applied ML</dt><dd>PyTorch, PyMC, NumPyro, JAX, Bayesian statistics, diffusion models and protein language models</dd>
+        <dt data-zh="AI 工程">AI engineering</dt><dd data-zh="智能体工作流、上下文工程、MCP、检索增强生成、模型量化及离线部署">Agent workflows, context engineering, MCP, retrieval-augmented generation, model quantization and offline deployment</dd>
+        <dt data-zh="软件与数据">Software &amp; data</dt><dd>Python, TypeScript, JavaScript, C++, R, PostgreSQL, SQLAlchemy, Docker, Linux, Git, OWL, SPARQL, SHACL</dd>
+        <dt data-zh="应用机器学习">Applied ML</dt><dd data-zh="PyTorch、PyMC、NumPyro、JAX、贝叶斯统计、扩散模型及蛋白质语言模型">PyTorch, PyMC, NumPyro, JAX, Bayesian statistics, diffusion models and protein language models</dd>
       </dl>
     </div>
     <div class="cover" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></div>
-    <section class="profile" aria-label="Profile">
+    <section class="profile" aria-label="Profile" data-zh-aria-label="个人简介">
       <img src="assets/harrison-xie.png" width="160" height="160" alt="" fetchpriority="high">
       <div class="identity">
-        <p class="handle">Hongyu Xie <span>//</span> @realityjunky</p>
-        <h1>Harrison Xie <svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg></h1>
-        <p class="role">Forward-deployed AI engineer</p>
+        <p class="handle"><span data-zh="Harrison Xie">Hongyu Xie</span> <span>//</span> @realityjunky</p>
+        <h1><span data-zh="谢泓禹">Harrison Xie</span> <svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg></h1>
+        <p class="role" data-zh="前沿部署 AI 工程师（FDE）">Forward-deployed AI engineer</p>
       </div>
     </section>
 
-    <section class="overview" aria-label="Contact details">
-      <p class="intro"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span>I build <strong>AI tools</strong> for <strong>research teams</strong>.</span></p>
+    <section class="overview" aria-label="Contact details" data-zh-aria-label="联系方式">
+      <p class="intro"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span><span data-zh="我为">I build </span><strong data-zh="科研团队">AI tools</strong><span data-zh="开发"> for </span><strong data-zh="AI 工具">research teams</strong><span data-zh="。">.</span></span></p>
       <div class="contact-grid">
-        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Beijing%2C%20China">Beijing, China</a> <span class="muted">// UTC+8</span></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Beijing%2C%20China" data-zh="中国北京">Beijing, China</a> <span class="muted">// UTC+8</span></p>
         <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span id="local-time">China Standard Time</span><span class="muted" id="difference"></span></p>
-        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><a href="mailto:1262695860@qq.com?subject=Let%E2%80%99s%20talk">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><a href="mailto:1262695860@qq.com?subject=Let%E2%80%99s%20talk" data-zh-href="mailto:1262695860@qq.com?subject=你好"><span data-zh="联系我">Let’s talk</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><a id="email" href="mailto:1262695860@qq.com">1262695860@qq.com</a>
-          <button id="copy" type="button" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <button id="copy" type="button" aria-label="Copy email address" data-zh-aria-label="复制邮箱地址" title="Copy email address" data-zh-title="复制邮箱地址"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
         </p>
         <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><a href="https://realityjunky.github.io/">realityjunky.github.io</a></p>
-        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg></span><span>Chinese <span class="muted">//</span> English</span></p>
+        <p><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-language"/></svg></span><span><span data-zh="中文">Chinese</span> <span class="muted">//</span> <span data-zh="英文">English</span></span></p>
       </div>
     </section>
 
-    <nav class="links" aria-label="Profile links">
+    <nav class="links" aria-label="Profile links" data-zh-aria-label="个人链接">
       <a href="https://github.com/realityjunky">
         <span class="logo git"><svg class="github-icon" aria-hidden="true"><use href="assets/stack.svg#github"/></svg></span>
         <span>GitHub<small>realityjunky</small></span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
       </a>
       <a href="Harrison-Xie-CV.pdf" download>
         <span class="logo pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></span>
-        <span>CV<small>Download PDF</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <span><span data-zh="简历">CV</span><small data-zh="下载英文 PDF">Download PDF</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
       <a href="#publications">
         <span class="logo papers"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
-        <span>Research<small>Papers &amp; patents</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <span><span data-zh="科研成果">Research</span><small data-zh="论文与专利">Papers &amp; patents</small></span><svg class="icon download" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </nav>
 
     <section id="about">
-      <h2>About</h2>
+      <h2 data-zh="关于我">About</h2>
       <ul class="bullets">
-        <li>I’m a <strong>forward-deployed AI engineer</strong> at HUGO Biotechnology in Beijing. I sit down with researchers and medical teams to understand how they work, then build software with them.</li>
-        <li>I built <a href="#badger">Badger</a> so experts can write down a procedure, run it with an AI agent and review the decisions along the way.</li>
-        <li>I lead <a href="#primevo">PrimEvo</a> across four departments. We’re giving researchers a shared vocabulary for querying their data.</li>
-        <li>Before AI engineering, I worked on <strong>cancer screening</strong> and built a Bayesian model to separate real mutations from sequencing noise.</li>
-        <li>I started in chemical engineering. For my master’s, I worked on a miniature device for measuring cholesterol.</li>
+        <li><span data-zh="我在北京的予果生物担任">I’m a </span><strong data-zh="前沿部署 AI 工程师">forward-deployed AI engineer</strong><span data-zh="。我和研发人员、医学团队一起梳理日常工作流程，再和他们一起开发所需的软件。"> at HUGO Biotechnology in Beijing. I sit down with researchers and medical teams to understand how they work, then build software with them.</span></li>
+        <li><span data-zh="我开发了">I built</span> <a href="#badger">Badger</a><span data-zh="，让领域专家可以把操作流程写下来，交给 AI 智能体执行，并逐步审核关键决策。"> so experts can write down a procedure, run it with an AI agent and review the decisions along the way.</span></li>
+        <li><span data-zh="我负责的">I lead</span> <a href="#primevo">PrimEvo</a> <span data-zh="项目横跨四个部门。我们为科研数据建立统一的术语体系，方便研究人员查询数据。">across four departments. We’re giving researchers a shared vocabulary for querying their data.</span></li>
+        <li><span data-zh="转向 AI 工程之前，我从事">Before AI engineering, I worked on </span><strong data-zh="肿瘤早筛">cancer screening</strong><span data-zh="研究，并开发了贝叶斯模型，用来区分真实突变与测序噪声。"> and built a Bayesian model to separate real mutations from sequencing noise.</span></li>
+        <li data-zh="我的专业是化学工程。读硕士期间，我参与研发了一款微型胆固醇检测仪。">I started in chemical engineering. For my master’s, I worked on a miniature device for measuring cholesterol.</li>
       </ul>
-      <nav class="questions" aria-label="Explore my work">
-        <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> Got questions?</a>
+      <nav class="questions" aria-label="Explore my work" data-zh-aria-label="了解我的工作">
+        <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="想聊聊吗？">Got questions?</span></a>
         <div>
-          <a href="#projects">What am I building?</a>
-          <a href="#experience">How did I get here?</a>
-          <a href="#stack">What tools do I use?</a>
+          <a href="#projects" data-zh="我在做哪些项目？">What am I building?</a>
+          <a href="#experience" data-zh="我有哪些工作经历？">How did I get here?</a>
+          <a href="#stack" data-zh="我用哪些工具？">What tools do I use?</a>
         </div>
       </nav>
     </section>
 
-    <section class="activity" aria-label="GitHub contributions in 2026">
-      <div class="calendar" tabindex="0" role="img" aria-label="659 contributions on GitHub in 2026 through December 22"></div>
+    <section class="activity" aria-label="GitHub contributions in 2026" data-zh-aria-label="2026 年 GitHub 贡献记录">
+      <div class="calendar" tabindex="0" role="img" aria-label="659 contributions on GitHub in 2026 through December 22" data-zh-aria-label="2026 年截至 12 月 22 日，我在 GitHub 上共有 659 次贡献"></div>
       <div class="caption">
-        <a href="https://github.com/realityjunky?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">659 contributions on <u>GitHub</u> · Jan – Dec 22, 2026</a>
-        <span class="legend">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+        <a href="https://github.com/realityjunky?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31"><span data-zh="我在">659 contributions on</span> <u>GitHub</u> <span data-zh="的 659 次贡献 · 2026 年 1 月至 12 月 22 日">· Jan – Dec 22, 2026</span></a>
+        <span class="legend"><span data-zh="少">Less</span> <i></i><i></i><i></i><i></i><i></i> <span data-zh="多">More</span></span>
       </div>
     </section>
 
     <section id="stack">
-      <h2>Stack</h2>
+      <h2 data-zh="技术栈">Stack</h2>
       <ul class="tools">
         <li><svg aria-hidden="true" class="tech-python"><use href="assets/stack.svg#python"/></svg><span>Python</span></li>
         <li><svg aria-hidden="true" class="tech-pytorch"><use href="assets/stack.svg#pytorch"/></svg><span>PyTorch</span></li>
@@ -166,7 +171,7 @@
     </section>
 
     <section id="projects">
-      <h2>Projects<sup>(2)</sup></h2>
+      <h2><span data-zh="项目">Projects</span><sup>(2)</sup></h2>
       <div class="project-grid">
         <article id="badger">
           <a href="https://github.com/realityjunky/Badger">
@@ -179,8 +184,8 @@
             </div>
             <h3>Badger <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></h3>
           </a>
-          <p>Open-source workflow engine for AI agents</p>
-          <div class="tags"><span>Markdown</span><span>MCP</span><span>Human review</span></div>
+          <p data-zh="面向 AI 智能体的开源工作流引擎">Open-source workflow engine for AI agents</p>
+          <div class="tags"><span>Markdown</span><span>MCP</span><span data-zh="人工审核">Human review</span></div>
         </article>
         <article id="primevo">
           <div class="poster" aria-hidden="true">
@@ -190,174 +195,174 @@
             </svg>PrimEvo
           </div>
           <h3>PrimEvo</h3>
-          <p>A shared vocabulary for research data</p>
+          <p data-zh="统一科研数据的术语体系">A shared vocabulary for research data</p>
           <div class="tags"><span>PostgreSQL</span><span>OWL</span><span>MCP</span></div>
         </article>
       </div>
       <div class="project-action" id="cq-workflow">
-        <a href="cq-workflow.html">Explore Badger’s CQ workflow <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="cq-workflow.html"><span data-zh="查看 Badger 的 CQ 工作流（英文）">Explore Badger’s CQ workflow</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
     <section id="experience" class="timeline">
-      <h2>Experience</h2>
+      <h2 data-zh="工作经历">Experience</h2>
       <article class="entry" id="hugo">
-        <h3><span aria-hidden="true">HU</span>HUGO Biotechnology</h3>
+        <h3><span aria-hidden="true">HU</span><span data-zh="予果生物">HUGO Biotechnology</span></h3>
         <details open>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
-            <span>AI Engineer<small>Beijing, China <span>May 2025 – Present</span></small></span>
+            <span><span data-zh="AI 工程师">AI Engineer</span><small><span data-zh="中国北京">Beijing, China</span> <span data-zh="2025 年 5 月至今">May 2025 – Present</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>Lead <strong>PrimEvo</strong> across four departments, coordinating 10 to 15 people. I developed the client and server and defined how applications query research data through a shared ontology. We’ve completed three of four components.</li>
-            <li>Built <a href="https://github.com/realityjunky/Badger">Badger</a>, an open-source workflow engine that turns expert procedures into versioned steps with human review.</li>
-            <li>Delivered <strong>ReportReview</strong>, an offline system that applies hospital-specific rules to report interpretation. I compared language models and hardware for accuracy, speed and cost.</li>
-            <li>Built an internal AI platform with role-based access, document retrieval and audit logs. I led cross-department discussions on data safety and drafted guidelines for using research data with AI.</li>
+            <li><span data-zh="负责">Lead</span> <strong>PrimEvo</strong> <span data-zh=" 项目，协调四个部门的 10 至 15 名成员。我开发了前后端，并设计了基于统一本体的科研数据查询方案。团队已完成四个产品组件中的三个。">across four departments, coordinating 10 to 15 people. I developed the client and server and defined how applications query research data through a shared ontology. We’ve completed three of four components.</span></li>
+            <li><span data-zh="开发了开源工作流引擎">Built</span> <a href="https://github.com/realityjunky/Badger">Badger</a><span data-zh="，将专家的操作流程拆解为可追踪版本、可人工审核的步骤。">, an open-source workflow engine that turns expert procedures into versioned steps with human review.</span></li>
+            <li><span data-zh="交付了离线报告审核系统">Delivered</span> <strong>ReportReview</strong><span data-zh="，支持按各家医院的规则解读报告。我从准确率、速度和成本三个方面评估了不同的大语言模型与硬件方案。">, an offline system that applies hospital-specific rules to report interpretation. I compared language models and hardware for accuracy, speed and cost.</span></li>
+            <li data-zh="开发了内部 AI 平台，支持按角色管理权限、检索文档和记录审计日志。我还组织了跨部门数据安全讨论，并起草了使用 AI 处理科研数据的指引。">Built an internal AI platform with role-based access, document retrieval and audit logs. I led cross-department discussions on data safety and drafted guidelines for using research data with AI.</li>
           </ul>
         </details>
-        <div class="tags"><span>AI agents</span><span>MCP</span><span>RAG</span><span>OWL</span><span>PostgreSQL</span></div>
+        <div class="tags"><span data-zh="AI 智能体">AI agents</span><span>MCP</span><span>RAG</span><span>OWL</span><span>PostgreSQL</span></div>
       </article>
       <article class="entry" id="precision">
-        <h3><span aria-hidden="true">PS</span>Precision Scientific</h3>
+        <h3><span aria-hidden="true">PS</span><span data-zh="普瑞基准">Precision Scientific</span></h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
-            <span>Senior Bioinformatics Engineer<small>Beijing, China <span>Mar 2022 – May 2025</span></small></span>
+            <span><span data-zh="高级生物信息工程师">Senior Bioinformatics Engineer</span><small><span data-zh="中国北京">Beijing, China</span> <span data-zh="2022 年 3 月至 2025 年 5 月">Mar 2022 – May 2025</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>Developed a Bayesian model to filter noise from point mutation calls. I validated it on clinical data, accelerated it with JAX on GPUs and deployed it to production.</li>
-            <li>Worked on a generative model for proteins using diffusion and protein language models.</li>
+            <li data-zh="开发了用于过滤点突变检测噪声的贝叶斯模型，使用临床数据验证，在 GPU 上借助 JAX 加速，并将模型部署到生产环境。">Developed a Bayesian model to filter noise from point mutation calls. I validated it on clinical data, accelerated it with JAX on GPUs and deployed it to production.</li>
+            <li data-zh="参与开发结合扩散模型与蛋白质语言模型的蛋白质生成模型。">Worked on a generative model for proteins using diffusion and protein language models.</li>
           </ul>
         </details>
-        <div class="tags"><span>PyMC</span><span>NumPyro</span><span>JAX</span><span>Diffusion models</span></div>
+        <div class="tags"><span>PyMC</span><span>NumPyro</span><span>JAX</span><span data-zh="扩散模型">Diffusion models</span></div>
       </article>
-      <div class="cv-only continuation">Hongyu (Harrison) Xie <span>Experience continued</span></div>
+      <div class="cv-only continuation"><span data-zh="谢泓禹（Harrison Xie）">Hongyu (Harrison) Xie</span> <span data-zh="工作经历（续）">Experience continued</span></div>
       <article class="entry" id="genecast">
-        <h3><span aria-hidden="true">G</span>Genecast Biotechnology</h3>
+        <h3><span aria-hidden="true">G</span><span data-zh="臻和科技">Genecast Biotechnology</span></h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
-            <span>Senior Bioinformatics Engineer<small>Beijing, China <span>Jun 2018 – Mar 2022</span></small></span>
+            <span><span data-zh="高级生物信息工程师">Senior Bioinformatics Engineer</span><small><span data-zh="中国北京">Beijing, China</span> <span data-zh="2018 年 6 月至 2022 年 3 月">Jun 2018 – Mar 2022</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>Co-led a three-person team developing a cancer screening method that combined several types of cell-free DNA data. I built the processing pipelines and classifier.</li>
-            <li>Led algorithm development and validation for a molecular residual disease test, from error correction through product launch.</li>
+            <li data-zh="与同事共同带领三人团队研发基于游离 DNA 多组学数据的肿瘤早筛方法。我负责数据处理流程和分类器的开发。">Co-led a three-person team developing a cancer screening method that combined several types of cell-free DNA data. I built the processing pipelines and classifier.</li>
+            <li data-zh="负责分子残留病检测产品的算法研发和验证，工作涵盖误差校正到产品上市。">Led algorithm development and validation for a molecular residual disease test, from error correction through product launch.</li>
           </ul>
-          <p class="related">Related studies include <a href="https://doi.org/10.1158/1078-0432.CCR-21-3044">LUNGCA-1</a> and <a href="https://doi.org/10.1038/s41467-023-41774-w">whole-methylome analysis for cancer detection</a>.</p>
+          <p class="related"><span data-zh="相关研究包括">Related studies include</span> <a href="https://doi.org/10.1158/1078-0432.CCR-21-3044">LUNGCA-1</a> <span data-zh=" 和">and</span> <a href="https://doi.org/10.1038/s41467-023-41774-w" data-zh="基于全甲基化组分析的肿瘤检测研究">whole-methylome analysis for cancer detection</a><span data-zh="。">.</span></p>
         </details>
-        <div class="tags"><span>cfDNA</span><span>Multi-omics</span><span>MRD</span></div>
+        <div class="tags"><span>cfDNA</span><span data-zh="多组学">Multi-omics</span><span>MRD</span></div>
       </article>
       <article class="entry" id="capitalbio">
-        <h3><span aria-hidden="true">CB</span>CapitalBio</h3>
+        <h3><span aria-hidden="true">CB</span><span data-zh="博奥晶典">CapitalBio</span></h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
-            <span>Research Scientist<small>Beijing, China <span>May 2015 – Jun 2018</span></small></span>
+            <span><span data-zh="研究科学家">Research Scientist</span><small><span data-zh="中国北京">Beijing, China</span> <span data-zh="2015 年 5 月至 2018 年 6 月">May 2015 – Jun 2018</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>Led a three-person team studying cell-free DNA for cancer screening. My work spanned project scoping, laboratory research and bioinformatics.</li>
+            <li data-zh="带领三人团队研究游离 DNA 在肿瘤早筛中的应用，负责项目立项、实验研究及生物信息分析。">Led a three-person team studying cell-free DNA for cancer screening. My work spanned project scoping, laboratory research and bioinformatics.</li>
           </ul>
         </details>
-        <div class="tags"><span>Cancer screening</span><span>Bioinformatics</span></div>
+        <div class="tags"><span data-zh="肿瘤早筛">Cancer screening</span><span data-zh="生物信息学">Bioinformatics</span></div>
       </article>
       <article class="entry" id="microdevice">
         <h3><span aria-hidden="true">M</span>MicroDevice Engineering</h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg></span>
-            <span>Microfluidics R&amp;D Engineer<small>Michigan, USA <span>Dec 2013 – Feb 2015</span></small></span>
+            <span><span data-zh="微流控研发工程师">Microfluidics R&amp;D Engineer</span><small><span data-zh="美国密歇根州">Michigan, USA</span> <span data-zh="2013 年 12 月至 2015 年 2 月">Dec 2013 – Feb 2015</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>Continued my graduate research on a miniature cholesterol detector for point-of-care testing.</li>
+            <li data-zh="延续硕士阶段的研究，研发用于即时检测的微型胆固醇检测仪。">Continued my graduate research on a miniature cholesterol detector for point-of-care testing.</li>
           </ul>
         </details>
-        <div class="tags"><span>Microfluidics</span><span>Medical devices</span></div>
+        <div class="tags"><span data-zh="微流控">Microfluidics</span><span data-zh="医疗器械">Medical devices</span></div>
       </article>
     </section>
 
     <section id="education" class="timeline">
-      <h2>Education</h2>
+      <h2 data-zh="教育经历">Education</h2>
       <article class="entry" id="mtu">
-        <h3><span aria-hidden="true">MT</span>Michigan Technological University</h3>
+        <h3><span aria-hidden="true">MT</span><span data-zh="密歇根理工大学">Michigan Technological University</span></h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span>
-            <span>M.S. in Chemical Engineering<small>Michigan, USA <span>2010 – 2013</span></small></span>
+            <span><span data-zh="化学工程硕士">M.S. in Chemical Engineering</span><small><span data-zh="美国密歇根州">Michigan, USA</span> <span data-zh="2010 至 2013 年">2010 – 2013</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>My graduate work focused on microfluidics and point-of-care devices.</li>
+            <li data-zh="硕士研究方向为微流控技术与即时检测设备。">My graduate work focused on microfluidics and point-of-care devices.</li>
           </ul>
         </details>
       </article>
       <article class="entry" id="wisconsin">
-        <h3><span aria-hidden="true">W</span>University of Wisconsin–Madison</h3>
+        <h3><span aria-hidden="true">W</span><span data-zh="威斯康星大学麦迪逊分校">University of Wisconsin–Madison</span></h3>
         <details>
           <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span>
-            <span>B.S. in Chemical Engineering<small>Wisconsin, USA <span>2006 – 2010</span></small></span>
+            <span><span data-zh="化学工程学士">B.S. in Chemical Engineering</span><small><span data-zh="美国威斯康星州">Wisconsin, USA</span> <span data-zh="2006 至 2010 年">2006 – 2010</span></small></span>
             <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <ul class="bullets">
-            <li>I studied chemical engineering in Madison before moving to Michigan for graduate research.</li>
+            <li data-zh="在麦迪逊学习化学工程，毕业后前往密歇根州攻读硕士学位。">I studied chemical engineering in Madison before moving to Michigan for graduate research.</li>
           </ul>
         </details>
       </article>
     </section>
 
     <section id="publications">
-      <h2>Publications &amp; patents</h2>
+      <h2 data-zh="论文与专利">Publications &amp; patents</h2>
       <a class="paper" href="https://doi.org/10.1016/j.jmoldx.2024.10.002">
         <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
-        <span>A systematic method to detect next-generation sequencing-based microsatellite instability in plasma cell-free DNA (plasmaMSI)<small data-doi="10.1016/j.jmoldx.2024.10.002">The Journal of Molecular Diagnostics · 2025</small></span>
+        <span><span data-zh="基于二代测序的血浆游离 DNA 微卫星不稳定性系统检测方法（plasmaMSI）">A systematic method to detect next-generation sequencing-based microsatellite instability in plasma cell-free DNA (plasmaMSI)</span><small data-doi="10.1016/j.jmoldx.2024.10.002">The Journal of Molecular Diagnostics · 2025</small></span>
         <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
       </a>
       <a class="paper" href="https://doi.org/10.3791/51696">
         <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
-        <span>Development of a 3D graphene electrode dielectrophoretic device<small data-doi="10.3791/51696">Journal of Visualized Experiments · 2014</small></span>
+        <span><span data-zh="三维石墨烯电极介电泳装置的研发">Development of a 3D graphene electrode dielectrophoretic device</span><small data-doi="10.3791/51696">Journal of Visualized Experiments · 2014</small></span>
         <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
       </a>
       <div class="paper">
         <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
-        <span>Chinese patents<small>ZL 2021 1 0645857.9 &nbsp;·&nbsp; ZL 2021 1 0039459.2</small></span>
+        <span><span data-zh="中国专利">Chinese patents</span><small>ZL 2021 1 0645857.9 &nbsp;·&nbsp; ZL 2021 1 0039459.2</small></span>
       </div>
     </section>
   </main>
 
   <footer class="frame">
-    <a class="signoff" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
-    <p>Want to talk about AI in research? <a href="mailto:1262695860@qq.com">Get in touch.</a></p>
-    <nav aria-label="Contact">
+    <a class="signoff" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+    <p><span data-zh="想聊聊 AI 在科研中的应用吗？">Want to talk about AI in research?</span> <a href="mailto:1262695860@qq.com" data-zh="欢迎联系我。">Get in touch.</a></p>
+    <nav aria-label="Contact" data-zh-aria-label="联系方式">
       <a href="https://github.com/realityjunky" aria-label="GitHub"><svg class="github-icon" aria-hidden="true"><use href="assets/stack.svg#github"/></svg></a>
-      <a href="mailto:1262695860@qq.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
-      <a href="Harrison-Xie-CV.pdf" aria-label="View CV"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></a>
+      <a href="mailto:1262695860@qq.com" aria-label="Email" data-zh-aria-label="电子邮箱"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a href="Harrison-Xie-CV.pdf" aria-label="View CV" data-zh-aria-label="查看英文简历"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></a>
     </nav>
   </footer>
 
-  <a class="back" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="back" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   <div class="toast" role="status"></div>
-  <dialog id="palette" aria-label="Search portfolio">
+  <dialog id="palette" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页">
     <div class="search-row">
       <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" aria-label="Search pages and commands" placeholder="Search projects, experience, actions…" autocomplete="off" autofocus>
-      <button type="button" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <input type="search" aria-label="Search pages and commands" data-zh-aria-label="搜索页面和命令" placeholder="Search projects, experience, actions…" data-zh-placeholder="搜索项目、工作经历或操作…" autocomplete="off" autofocus>
+      <button type="button" aria-label="Close search" data-zh-aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <nav aria-label="Search results">
-      <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> Home</a>
-      <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> About</a>
-      <a href="#stack"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Stack</a>
-      <a href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> Projects</a>
+    <nav aria-label="Search results" data-zh-aria-label="搜索结果">
+      <a href="#top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span data-zh="首页">Home</span></a>
+      <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="关于我">About</span></a>
+      <a href="#stack"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> <span data-zh="技术栈">Stack</span></a>
+      <a href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="项目">Projects</span></a>
       <a href="#badger"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
       <a href="#primevo"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
-      <a href="#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> Experience</a>
-      <a href="#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> Education</a>
-      <a href="#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Publications &amp; patents</a>
-      <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> View CV</a>
+      <a href="#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="工作经历">Experience</span></a>
+      <a href="#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> <span data-zh="教育经历">Education</span></a>
+      <a href="#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="论文与专利">Publications &amp; patents</span></a>
+      <a href="Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
       <a href="https://github.com/realityjunky"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> GitHub</a>
-      <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Email Harrison</a>
-      <button type="button" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy email address</button>
-      <button type="button" data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Toggle dark mode</button>
-      <p hidden>No matches found.</p>
+      <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> <span data-zh="发邮件给谢泓禹">Email Harrison</span></a>
+      <button type="button" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span data-zh="复制邮箱地址">Copy email address</span></button>
+      <button type="button" data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> <span data-zh="切换深色模式">Toggle dark mode</span></button>
+      <p hidden data-zh="没有找到匹配的结果。">No matches found.</p>
     </nav>
-    <div class="key-help"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span>Navigate <kbd>↑</kbd> <kbd>↓</kbd> &nbsp; Go <kbd>↵</kbd> &nbsp; Close <kbd>Esc</kbd></span></div>
+    <div class="key-help"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span><span data-zh="选择">Navigate</span> <kbd>↑</kbd> <kbd>↓</kbd> &nbsp; <span data-zh="确认">Go</span> <kbd>↵</kbd> &nbsp; <span data-zh="关闭">Close</span> <kbd>Esc</kbd></span></div>
   </dialog>
 </body>
 </html>

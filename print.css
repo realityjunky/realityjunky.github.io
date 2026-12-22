@@ -16,12 +16,12 @@
 body { print-color-adjust: exact; font: 10.5pt/1.4 var(--sans); }
 .frame { width: 100%; border: 0; }
 .bar, .skip, .back, .toast, dialog, footer, .cover, .profile, .overview, .links,
-#about, .activity, #stack, #projects, .entry h3 span, .tags, .tile, .icon,
+#about, .activity, #stack, #projects, .entry h3 span[aria-hidden], .tags, .tile, .icon,
 main > section:not(.profile)::before, #education .bullets { display: none; }
 .cv-only { display: block; }
 h1 { font-size: 25pt; }
 .job { font-size: 13pt; margin-block: 3pt 6pt; font-weight: 550; }
-.job span, .continuation span { float: right; font-size: 10pt; font-weight: 450; color: var(--muted); }
+.job span:last-child, .continuation span:last-child { float: right; font-size: 10pt; font-weight: 450; color: var(--muted); }
 .contact { color: var(--accent); font: 9.5pt var(--mono); margin-bottom: 12pt; }
 h2 { font-size: 15pt; line-height: 1.45; padding: 0; margin-top: 14pt; border-bottom: 1pt solid var(--accent); }
 dl { display: grid; grid-template-columns: 95pt auto; margin-block: 9pt 0; row-gap: 5pt; }
