@@ -219,7 +219,7 @@ kbd { display: inline-block; padding: 0 .25rem; min-width: 1.25rem; border-radiu
 .handle span:not([data-zh]) { color: var(--accent); }
 .identity h1 { display: flex; align-items: center; gap: .5rem; position: relative; border-block: 1px solid var(--line); }
 .identity .icon { width: 1.25rem; height: 1.25rem; color: #1683d8; }
-.role { font: .875rem/2.125rem "Geist Pixel", var(--mono); color: var(--muted); }
+.role { display: grid; font: .875rem/1.55 "Geist Pixel", var(--mono); color: var(--muted); padding-block: .375rem; }
 
 .overview { font: .875rem/1.25rem var(--mono); }
 .overview p { display: flex; align-items: center; gap: .5rem; min-height: 2.125rem; padding-inline: var(--gap); }
@@ -307,7 +307,13 @@ kbd { display: inline-block; padding: 0 .25rem; min-width: 1.25rem; border-radiu
 .caption { padding: .2rem .75rem .625rem; color: var(--muted); }
 .legend i { display: block; height: .6875rem; width: .6875rem; background: var(--cell); }
 
+.stack-title { position: relative; }
+#pause-stack { display: none; position: absolute; top: 0; bottom: 0; right: .5rem; width: 2rem; color: var(--muted); }
+#pause-stack:hover { color: var(--emphasis); }
+#pause-stack[aria-pressed="false"] svg:last-child, #pause-stack[aria-pressed="true"] svg:first-child { display: none; }
+.tool-row + .tool-row { margin-top: 1rem; }
 .tools { padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); list-style: none; row-gap: 1rem; }
+.tools[aria-hidden] { display: none; }
 .tools li { display: grid; justify-items: center; gap: .3rem; padding: .875rem 0 .5rem; box-shadow: 0 1px var(--line), 0 -1px var(--line); }
 .tools li:not(:nth-child(7n)) { border-right: 1px solid var(--line); }
 .tools svg { width: 1.875rem; height: 1.875rem; }
@@ -467,7 +473,7 @@ dialog::backdrop { background: #10101644; }
   .tools { grid-template-columns: repeat(4, 1fr); row-gap: .5rem; }
   .tools li { border-right: 1px solid var(--line); }
   .tools li:nth-child(4n) { border-right: 0; }
-  .tools li:nth-last-child(-n+2) { grid-column: span 2; }
+  .tools li:last-child { grid-column: span 2; }
   .questions { display: block; }
   .questions > a { justify-content: center; }
   .entry .bullets { padding-left: 1.5rem; }
@@ -505,6 +511,39 @@ dialog::backdrop { background: #10101644; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .role span {
+    grid-area: 1 / 1;
+    align-self: center;
+    animation: role-cycle 6s ease-in-out infinite;
+  }
+  .role span:nth-child(2) { animation-delay: -4s; }
+  .role span:nth-child(3) { animation-delay: -2s; }
+  @keyframes role-cycle {
+    0%, 28% { opacity: 1; transform: translateY(0); }
+    33.333%, 94% { opacity: 0; transform: translateY(-.25em); }
+    94.1% { opacity: 0; transform: translateY(.25em); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .scrolling #pause-stack { display: grid; }
+  .scrolling .tool-row {
+    display: flex;
+    overflow: clip;
+    border-block: 1px solid var(--line);
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .scrolling .tools {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    flex: 0 0 48rem;
+    animation: stack-scroll 30.72s linear infinite;
+  }
+  .scrolling .tools li { grid-column: auto; border-right: 1px solid var(--line); box-shadow: none; }
+  .scrolling .tool-row:last-child .tools { animation-direction: reverse; }
+  .scrolling.paused .tools { animation-play-state: paused; }
+  @media (hover: hover) {
+    .scrolling .tool-row:hover .tools, .role:hover span { animation-play-state: paused; }
+  }
+  @keyframes stack-scroll { to { transform: translateX(-100%); } }
   .brand, a, button, .poster svg, .tools svg, summary > .icon { transition: color .15s, background-color .2s, transform .25s, opacity .25s; }
   .identity .icon { animation: orbit 20s linear infinite; }
   .cover:hover::after { opacity: 1; }

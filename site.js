@@ -9,6 +9,18 @@ const cover = document.querySelector(".cover");
 const languageButtons = document.querySelectorAll("#language button");
 const isChinese = () => page.lang === "zh-CN";
 
+const stack = document.querySelector("#stack");
+const pauseStack = document.querySelector("#pause-stack");
+for (const row of stack.querySelectorAll(".tool-row")) {
+  const copy = row.querySelector(".tools").cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  row.append(copy);
+}
+stack.classList.add("scrolling");
+pauseStack.addEventListener("click", () => {
+  pauseStack.setAttribute("aria-pressed", stack.classList.toggle("paused"));
+});
+
 cover.addEventListener("pointermove", event => {
   const bounds = cover.getBoundingClientRect();
   cover.style.setProperty("--pointer-x", (event.clientX - bounds.left) + "px");
