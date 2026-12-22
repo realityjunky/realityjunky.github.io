@@ -1,0 +1,312 @@
+{
+  "version": "0.3.1",
+  "skills": [
+    {
+      "name": "cq-formulation",
+      "notes": [
+        "When it runs. Fresh development starts here. The same source supplies the workbook procedures reused for Stages 2–5. Imported batches enter at admission.",
+        "Codex prepares a manifest and numbered source views, then drafts candidates in the sources' language with locators. The engineer reviews dispositions such as accept, reword, merge or decline. A second workbook reviews English renderings of the accepted questions. The accepted wording and its source stay in the question record. The reviewed English batch feeds atomization.",
+        "Files to inspect. formulation/questions.json, formulation/coverage.json, formulation/batch.json and, after the term reviews, formulation/reviews.json. A requested copy-record gives a role-redacted copy for review or sharing."
+      ]
+    },
+    {
+      "name": "cq-atomization",
+      "notes": [
+        "When it runs. The publish-cq-batch Node calls the pinned atomization prepare operation. The atomization Node uses that fixed view to draft and check the split.",
+        "Each atomic question asks one thing using at most one relation where the CLaRO templates fit. The result preserves the original CQ ID and gives a rule for recombining the answers. For “Which routes serve a depot, and which deliveries use those routes?” the split asks for routes by depot and deliveries by route, then joins the answers by route. Review any whole questions kept because a faithful template was unavailable.",
+        "Files to inspect. cqs.json, work/cq-atomization.input.txt and atomization.json. Check whether a number filters the answer or constrains class membership. Review specification labels here because they affect Stage 5 pruning. The standalone identity skip cannot satisfy the published reviewed seal."
+      ]
+    },
+    {
+      "name": "term-extraction",
+      "notes": [
+        "When it runs. After the current atomization review is recorded with an approving verdict.",
+        "The prepared view carries the original and atomic questions. Codex identifies classes, object properties, data properties, individuals and particular instances, including concepts implied by the wording. The checker requires an entry for every real atomic question. The mapping stays grouped by original CQ for the workbook review.",
+        "File to inspect. cq_terms.json. Read the rationale for implied terms and any distinctions the draft introduces. Term drafting uses the question views before the selected release vocabulary is introduced for audit."
+      ]
+    },
+    {
+      "name": "term-identification",
+      "notes": [
+        "When it runs. After the current extraction review approves. If the reviewer already curated those terms, a scoped skip can use that extraction map. Skipping makes the optional release audit unavailable.",
+        "Codex reviews each candidate mapping, removes wording and modeling machinery that the question does not need, and moves named things to the right category. The stage surfaces unexpected additions and questions left without an entry. Review those effects before authorizing the selected workbook.",
+        "Files to inspect. identified_terms.json on execution. For the authorized skip, run.json records stages.identification=false and refinement takes cq_terms.json."
+      ]
+    },
+    {
+      "name": "term-refinement",
+      "notes": [
+        "When it runs. After identification approves or after the authorized Stage 4 skip with its approved extraction map.",
+        "Codex harmonizes names, checks inverse directions, merges equivalent concepts and flags classes pruned because they came only from specification questions. Each named individual or instance keeps its needed class in the same entry. The published seal requires executed refinement and a separate approving workbook verdict. A standalone pass-through cannot complete this route.",
+        "Files to inspect. Compare refined_terms.json and cq_refined_terms.json before sealing. Send a wrong specification label back to Stage 2 or a term change to Stage 5."
+      ]
+    },
+    {
+      "name": "cq-audit",
+      "notes": [
+        "When it runs. After the fresh requirements seal, choose release-audit at Assess the selected release first? if all four Stage 2–5 reviews qualify. no-audit bypasses the comparison. Imported batches carry any attached assessments from their origins.",
+        "The audit matches required names and kinds against the release's terms.yaml and proposed entries in the Reference Workbook. It keeps released names, aliases, deprecated terms, proposed-only entries, ambiguous matches, kind mismatches and absent terms visible. Any proposed match for an absent term has its own file-specific confirmation. The report classes each CQ by whether the release states all, some or none of its required terms.",
+        "Files to inspect. audit/matching.json, audit/report.json and audit/report.md show distinct term coverage and candidate acceptance by source kind. Synthetic acceptance rates are unsuitable for interpretation. The assessment seal binds these reports to the reviewed batch. You can still choose to finish or generate after reviewing the effective input."
+      ]
+    },
+    {
+      "name": "axiom-generation",
+      "notes": [
+        "When it runs. Choosing portable-ontology at Generate or finish authorizes Stage 7 for the exact approved input.",
+        "Codex proposes statements for the atomic questions, how their answers recompose, and what the whole batch requires. Inspect class subsumption, disjointness, property domains and ranges, restrictions and property characteristics for the intended strength. Approve the exact draft to settle the stage, or choose the scoped skip and let generation derive its assertions from the reviewed requirements.",
+        "File to inspect. axiom.json if executed. The ontology generation stage reports its own treatment of proposed axioms."
+      ]
+    },
+    {
+      "name": "test-generation",
+      "notes": [
+        "When it runs. After Stage 7 settles, stay in the main CLI session. Codex handles the files and your review. A fresh subagent drafts each revision independently from the questions and approved terms. This requires no local model, separate operator session, host broker or Bubblewrap launcher.",
+        "After acceptance. Inspect tests.json, updated run.json and the entry in steps.json. Badger Completion needs the review approval, accept-or-skip receipt, authoring disposition, six semantic guardrail proofs and the automated verify-test-settlement receipt. On interruption, use review.py resume for the same Attempt and verify any saved effect before proceeding.",
+        "If you skip. Explicitly authorize the prepared view or both inputs, cqs.json and cq_refined_terms.json. Native skip sets stages.tests=false and leaves no current tests. Stage 10 then omits both assertion evaluation and Themis comparison. The best possible result is limited."
+      ]
+    },
+    {
+      "name": "onto-generation",
+      "notes": [
+        "When it runs. Verify the destination Decision, effective inputs and exact Stage 7 and 8 accept or skip receipts. Before native acceptance, preserve the original Stage 8 settings and capture the generation inputs. Inspect the proposed entities for missing terms, extra claims, property endpoints, CQ references and rationales. Authorize the exact entity list.",
+        "Freeze version zero. Compare ontology.json, ontology.owl, ontology_initial.owl, ontology_prov.owl and versions/v000.json. The initialized loop is preserved separately so that later work can be compared with its starting point. After an authorized return, compare settings and spent checks against the archived scope before accepting a new baseline.",
+        "Approve the exact scope. Inspect ontology-baseline.json, ontology-initial-loop.json, reasoner-record.json and offline-check-scope.json in badger-evidence/. Check the tool identities, exclusions, budget and any reduced-scope proposal before choosing approve-scope in Badger."
+      ]
+    },
+    {
+      "name": "onto-correction",
+      "notes": [
+        "When it runs. The approved baseline, exact check set and passing preflight must agree with the current candidate. The installed adapter runs each operation with network access denied. The portable workflow excludes OOPS! and the native themis_test remote modes, including the network client JAR. The separate offline library runs inside the assertion check.",
+        "A visit runs one enabled check. A verification pass runs each enabled check once without repairs. The adapter carries actual visits and accepted repairs across retries, resumes and upstream returns. Check the remaining budget before authorizing more work.",
+        "Reduced scope. Without HermiT, accepted tests allow 45 visits and 27 repairs. A Stage 8 skip allows 30 visits and 18 repairs. Check the installed policy against the approved check set."
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "select-phase-entry",
+      "label": "Use the confirmed runtime entry without routing overrides",
+      "description": "Check the start receipt. WorkflowRuntime selects fresh formulation or admission of the exact confirmed sources."
+    },
+    {
+      "id": "cq-formulation",
+      "label": "Open the episode and issue the candidate workbook",
+      "description": "Confirm the manifest and source locators. Review the proposed questions in the first workbook."
+    },
+    {
+      "id": "permit-candidates",
+      "label": "Permit candidate decisions",
+      "description": "Choose record only for the selected candidate workbook and its matching question snapshot."
+    },
+    {
+      "id": "formulate-renderings",
+      "label": "Prepare the English rendering review",
+      "description": "Record the authorized decisions and review English wording for every accepted current question."
+    },
+    {
+      "id": "permit-renderings",
+      "label": "Permit rendering review",
+      "description": "Check the rendering issue, snapshot and workbook. Permit recording only the selected copy."
+    },
+    {
+      "id": "publish-cq-batch",
+      "label": "Record the rendering review and prepare the approved batch",
+      "description": "Check the recorded verdict. Hold blank answers, request a redo for rejected or stale wording, or export the approved batch with its omissions."
+    },
+    {
+      "id": "prepare-atomization",
+      "label": "Prepare the accepted batch for atomization",
+      "description": "Required Skill Call under publish-cq-batch. Check the batch, domain, optional base URI, cqs.json, run.json and prepare receipt."
+    },
+    {
+      "id": "authorize-rendering-redo",
+      "label": "Authorize a rendering redo",
+      "description": "Specify the rejected IDs, remarks and scope for a new rendering workbook before Stage 2 consumes the batch."
+    },
+    {
+      "id": "cq-atomization",
+      "label": "Atomize questions",
+      "description": "Review the meaning, classification, single relation and recomposition rule for each split."
+    },
+    {
+      "id": "prepare-review-cq-atomization",
+      "label": "Prepare atomization review",
+      "description": "Compare the selected workbook with the issued copy, fixed questions and current split."
+    },
+    {
+      "id": "review-cq-atomization",
+      "label": "Authorize atomization review recording",
+      "description": "Authorize the exact workbook after checking ambiguous readings and specification labels."
+    },
+    {
+      "id": "record-review-cq-atomization",
+      "label": "Record atomization review",
+      "description": "Verify the native verdict and returned workbook digest. A send-back reopens the split for review."
+    },
+    {
+      "id": "term-extraction",
+      "label": "Extract terms",
+      "description": "Inspect the five categories of terms for each atomic question, including implied concepts."
+    },
+    {
+      "id": "prepare-review-term-extraction",
+      "label": "Prepare extracted terms review",
+      "description": "Check the selected copy against the atomic questions and the current proposed term mapping."
+    },
+    {
+      "id": "review-term-extraction",
+      "label": "Authorize extracted terms review recording",
+      "description": "Permit recording after checking omissions and additions in the selected workbook."
+    },
+    {
+      "id": "record-review-term-extraction",
+      "label": "Record extracted terms review",
+      "description": "Verify the attributed verdict. An approval supplies the extraction map for identification or a permitted fallback."
+    },
+    {
+      "id": "term-identification",
+      "label": "Identify terms",
+      "description": "Review deletions and category changes, or explicitly authorize use of the approved extraction map."
+    },
+    {
+      "id": "prepare-review-term-identification",
+      "label": "Prepare identified terms review",
+      "description": "Match the workbook to the identified terms and their extraction source. This action follows execution only."
+    },
+    {
+      "id": "review-term-identification",
+      "label": "Authorize identified terms review recording",
+      "description": "Check the removed terms and remaining entries before permitting this workbook."
+    },
+    {
+      "id": "record-review-term-identification",
+      "label": "Record identified terms review",
+      "description": "Check the native verdict before refinement. Follow a send-back to the identification decision."
+    },
+    {
+      "id": "term-refinement",
+      "label": "Refine requirements",
+      "description": "Inspect harmonized names, equivalent terms, inverse directions, individuals and pruned classes."
+    },
+    {
+      "id": "prepare-review-term-refinement",
+      "label": "Prepare refined requirements review",
+      "description": "Verify the issued workbook against the refined mapping and the correct identification or extraction input."
+    },
+    {
+      "id": "review-term-refinement",
+      "label": "Authorize refined requirements review recording",
+      "description": "Confirm that the selected workbook covers the final requirements for each original CQ."
+    },
+    {
+      "id": "record-review-term-refinement",
+      "label": "Record refined requirements review",
+      "description": "Read the returned verdict. Approval leads to the reviewed seal. A send-back can flag an earlier classification."
+    },
+    {
+      "id": "seal-reviewed-requirements",
+      "label": "Seal the current reviewed requirements",
+      "description": "Check the question record, batch, mappings, settings, lineage and current verdicts against their producing Attempts."
+    },
+    {
+      "id": "choose-release-assessment",
+      "label": "Assess the selected release first?",
+      "description": "Choose release-audit with four eligible reviews, or no-audit to prepare input directly."
+    },
+    {
+      "id": "cq-audit",
+      "label": "Audit release coverage",
+      "description": "Review release matches, proposed terms, gaps and any confirmations needed for the report."
+    },
+    {
+      "id": "seal-release-audit",
+      "label": "Attach the assessment to the approved batch",
+      "description": "Verify the match file, reports and comparison inputs against the exact reviewed seal."
+    },
+    {
+      "id": "admit-requirements",
+      "label": "Let WorkflowRuntime admit the confirmed sources",
+      "description": "Check the confirmed import and retained registration of every reviewed source."
+    },
+    {
+      "id": "reconcile-requirements",
+      "label": "Reconcile requirements and verify all origins",
+      "description": "Resolve identity or naming conflicts. Keep original IDs, per-source assessments, settings and reasons for changes."
+    },
+    {
+      "id": "review-imported-batch",
+      "label": "Review the assembled batch, identity map, settings and dispositions",
+      "description": "Choose accept-batch to prepare the combined input or decline to end the import."
+    },
+    {
+      "id": "prepare-ontology-input",
+      "label": "Prepare the effective ontology input and its approval basis",
+      "description": "Check the eight artifacts for a fresh or accepted imported batch."
+    },
+    {
+      "id": "choose-requirements-destination",
+      "label": "Generate or finish",
+      "description": "Choose finish to keep the requirements or portable-ontology to authorize Stage 7."
+    },
+    {
+      "id": "axiom-generation",
+      "label": "Generate proposed axioms",
+      "description": "Review the per-question proposals and their strength. Approve the exact draft or an explicit skip."
+    },
+    {
+      "id": "test-generation",
+      "label": "Generate independent question tests",
+      "description": "Inspect the private review, request revisions and separately accept an exact draft or authorize a skip."
+    },
+    {
+      "id": "onto-generation",
+      "label": "Generate the ontology candidate",
+      "description": "Review the entity list and provenance, version zero, initialized loop and measured offline tools."
+    },
+    {
+      "id": "prepare-reduced-check-scope",
+      "label": "Check the HermiT outage and prepare reduced checks",
+      "description": "Inspect restoration attempts and both repeated probes. Only a documented tool outage allows a reduced proposal."
+    },
+    {
+      "id": "approve-offline-check-scope",
+      "label": "Approve the baseline and offline checks",
+      "description": "Inspect the candidate, check set, remaining budget, exclusions and any reduced proposal before choosing approve-scope."
+    },
+    {
+      "id": "onto-correction",
+      "label": "Check and correct the ontology",
+      "description": "Inspect the reports for the current version. Decide on a supported repair, return or final disposition."
+    },
+    {
+      "id": "confirm-reasoned-result",
+      "label": "Acknowledge the verified offline result",
+      "description": "Check the full final evidence on the same ontology bytes before acknowledging verified-offline in Badger."
+    },
+    {
+      "id": "authorize-return-cq-atomization",
+      "label": "Review the send-back to cq-atomization",
+      "description": "Use the remark to scope a new split and review of the affected questions."
+    },
+    {
+      "id": "authorize-return-term-extraction",
+      "label": "Review the send-back to term-extraction",
+      "description": "Identify the missing or incorrect candidate terms before reopening extraction."
+    },
+    {
+      "id": "authorize-return-term-identification",
+      "label": "Review the send-back to term-identification",
+      "description": "Specify the filtering or category error and retain the original review remark."
+    },
+    {
+      "id": "authorize-return-term-refinement",
+      "label": "Authorize correction of a term or specification label",
+      "description": "Return a merge or name issue to refinement. Send an incorrect specification label back to atomization."
+    },
+    {
+      "id": "authorize-correction-return",
+      "label": "Authorize upstream correction",
+      "description": "Select the eligible producer responsible for the finding. Check the prior scope, evidence and remaining allowance."
+    }
+  ]
+}
