@@ -10,7 +10,7 @@ import { makeRecords } from './records.mjs';
 
 const root = resolve(process.argv[2] || process.env.BADGER_SOURCE || join(homedir(), 'Desktop/Codes/Hugo/Badger'));
 const web = join(root, 'packages/web');
-const output = fileURLToPath(new URL('../../cq-workflow/', import.meta.url));
+const output = fileURLToPath(new URL('../../projects/cq-workflow/', import.meta.url));
 const requireBadger = createRequire(join(root, 'package.json'));
 const load = path => import(pathToFileURL(join(root, 'packages', path)).href);
 const { build } = await import(pathToFileURL(requireBadger.resolve('vite')).href);
@@ -34,7 +34,7 @@ const banner = `description={<div className="cq-guide">
   <Link to="/workflows/demo-workflow/versions/demo-version#mapping">{preferences.language === "zh" ? "工作流图" : "Workflow map"}</Link>
   <Link to="/questionnaire/questions/demo-question">{preferences.language === "zh" ? "审核问题" : "Review a question"}</Link>
   <Link to="/runs/demo-run">{preferences.language === "zh" ? "查看运行" : "Inspect a run"}</Link>
-  <a href="../index.html#badger">{preferences.language === "zh" ? "返回主页" : "Back to portfolio"}</a>
+  <a href="../../index.html#badger">{preferences.language === "zh" ? "返回主页" : "Back to portfolio"}</a>
 </div>}`;
 const changes = {
   'main.tsx': [['import { StrictMode }', 'import "virtual:badger-transport";\nimport { StrictMode }']],

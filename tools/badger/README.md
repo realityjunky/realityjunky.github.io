@@ -1,6 +1,6 @@
 # Badger portfolio demo
 
-The portfolio links to `cq-workflow/index.html`. The folder contains a standalone build of Badger’s web dashboard. GitHub Pages can serve it directly. The older `cq-workflow.html` diagram keeps its original address.
+The portfolio links to `projects/cq-workflow/index.html`. The folder contains a standalone build of Badger’s web dashboard. GitHub Pages can serve it directly. The older `cq-workflow.html` diagram keeps its original address.
 
 ## Update from GitHub
 
@@ -10,7 +10,7 @@ Use Git, npm and Node.js 22.12+ from the portfolio root.
 node tools/badger/update.mjs
 ```
 
-The command builds the default branch of `realityjunky/Badger` in a temporary checkout, checks the sample records against that version and regenerates `cq-workflow/`. It removes the temporary checkout on exit. It does not deploy. If the hosted dashboard runs a different revision, use the matching local checkout below.
+The command builds the default branch of `realityjunky/Badger` in a temporary checkout, checks the sample records against that version and regenerates `projects/cq-workflow/`. It removes the temporary checkout on exit. It does not deploy. If the hosted dashboard runs a different revision, use the matching local checkout below.
 
 ## Use a local checkout or a new manual
 

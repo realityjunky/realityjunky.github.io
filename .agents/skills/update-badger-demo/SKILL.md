@@ -11,6 +11,6 @@ From the portfolio root, use Git, npm and Node.js 22.12+ to rebuild from the def
 node tools/badger/update.mjs
 ```
 
-This regenerates `cq-workflow/` with the saved CQ example. For a specific Badger checkout or a revised manual, follow `tools/badger/README.md`. Keep the original dashboard styling and synthetic data. The older `cq-workflow.html` is a separate diagram.
+This regenerates `projects/cq-workflow/` with the saved CQ example. For a specific Badger checkout or a revised manual, follow `tools/badger/README.md`. Keep the original dashboard styling and synthetic data. The older `cq-workflow.html` is a separate diagram.
 
 Preview the homepage and follow **Live demo**. Open a map step, a question and a Run. Reload a deep link and verify that the demo makes no live API requests and cannot save changes. Review the generated diff, including the asset and license files. Report the Badger revision and any failed checks. Commit or deploy only when requested.
