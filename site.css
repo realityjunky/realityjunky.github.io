@@ -93,8 +93,8 @@ main > section:not(.profile), main > nav, footer.frame { position: relative; }
 main > section:not(.profile)::before, main > nav::before, footer.frame::before {
   content: "";
   display: block;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  margin-left: 0;
   height: 2rem;
   border-block: 1px solid var(--line);
   background:
