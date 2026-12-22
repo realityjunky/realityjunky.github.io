@@ -10,8 +10,8 @@ const languageButtons = document.querySelectorAll("#language button");
 const isChinese = () => page.lang === "zh-CN";
 
 if (location.protocol === "file:") {
-  for (const link of document.querySelectorAll('a[href^="projects/badger/"]')) {
-    link.pathname += "index.html";
+  for (const link of document.querySelectorAll('a[href^="projects/"], a[href^="../"]')) {
+    if (link.pathname.endsWith("/")) link.pathname += "index.html";
   }
 }
 if (location.hash === "#cq-workflow" && !document.getElementById("cq-workflow")) {

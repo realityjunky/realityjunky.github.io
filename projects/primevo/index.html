@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="PrimEvo · 谢泓禹">PrimEvo · Hongyu(Harrison) Xie</title>
+  <meta name="description" data-zh-content="我如何用本体串联实验记录、决策依据和科研查询。探索 PrimEvo 的语义层、数据整理流程和两款应用。" content="How I use an ontology to connect experiment records, expert decisions and research questions in PrimEvo. Explore the semantic layer, data curation and applications.">
+  <link rel="canonical" href="https://realityjunky.github.io/projects/primevo/">
+  <link rel="icon" href="../../assets/hx.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const page = document.documentElement;
+      page.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      page.dataset.accent = localStorage.getItem("accent") || "coral";
+      if (localStorage.getItem("language") === "zh-CN") page.lang = "zh-CN";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="primevo.css">
+  <script src="../../site.js" defer></script>
+</head>
+<body class="project-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-hx" viewBox="0 0 85 56"><path fill="currentColor" stroke="none" d="M4 0h5q4 0 4 4v14q0 4 4 4h5q4 0 4-4V4q0-4 4-4h5q4 0 4 4v48q0 4-4 4h-5q-4 0-4-4V38q0-4-4-4h-5q-4 0-4 4v14q0 4-4 4H4q-4 0-4-4V4Q0 0 4 0ZM49 0h6q4 0 4 4v8q0 4 4 4h4q4 0 4-4V4q0-4 4-4h6q4 0 4 4v12q0 4-4 4h-3q-4 0-4 4v8q0 4 4 4h3q4 0 4 4v12q0 4-4 4h-6q-4 0-4-4v-8q0-4-4-4h-4q-4 0-4 4v8q0 4-4 4h-6q-4 0-4-4V40q0-4 4-4h3q4 0 4-4v-8q0-4-4-4h-3q-4 0-4-4V4Q45 0 49 0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-4 7-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m0 6a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(.5 1) scale(.96)"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3m-9 0v14M17 7v14"/></symbol>
+    <symbol id="i-degree" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM6 12v5q6 5 12 0v-5m4-2v7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-product" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><path d="M5 20v-3H4q-2 0-2-2V5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9zM10 8a2 2 0 1 1 3 1.7l-1 .8m0 3h.01"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+  <header class="bar">
+    <div class="frame toolbar">
+      <a class="brand" href="../../index.html" aria-label="Home" data-zh-aria-label="首页"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+      <nav id="navigation" aria-label="Main" data-zh-aria-label="主导航">
+        <a href="../../index.html#projects" data-zh="项目">Projects</a>
+        <a href="../../index.html#experience" data-zh="工作经历">Experience</a>
+        <a href="../../Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
+      </nav>
+      <div id="language" role="group" aria-label="Language" data-zh-aria-label="语言">
+        <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="zh-CN" aria-pressed="false" aria-label="简体中文">中文</button>
+      </div>
+      <button type="button" id="search" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> <span data-zh="搜索…">Search…</span><kbd id="modifier">⌘</kbd><kbd>K</kbd>
+      </button>
+      <button type="button" id="accent" role="switch" aria-checked="true" aria-label="Coral accent" data-zh-aria-label="珊瑚色主题" title="Toggle accent color" data-zh-title="切换主题色"></button>
+      <button type="button" id="theme" aria-label="Dark mode" data-zh-aria-label="深色模式" aria-pressed="false" title="Toggle dark mode" data-zh-title="切换深色模式"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-zh-aria-label="导航菜单"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <nav class="project-nav" aria-label="Project navigation" data-zh-aria-label="项目导航">
+      <div>
+        <a href="../../index.html#projects"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> <span data-zh="项目">Projects</span></a>
+        <button type="button" id="copy-project" aria-label="Copy project link" data-zh-aria-label="复制项目链接" title="Copy project link" data-zh-title="复制项目链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+        <a href="../badger/">Badger <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </nav>
+    <section id="primevo" aria-labelledby="primevo-title">
+      <header class="project-heading">
+        <h1 id="primevo-title">PrimEvo</h1>
+        <p data-zh="我在予果生物牵头四个部门，共建基因组学研发平台 PrimEvo。我和研究人员一起定义实验数据的含义，并开发了记录和查询这些数据的应用。">I lead PrimEvo, a genomics research platform spanning four departments at HUGO Biotechnology. I built the apps and worked with researchers to define the ontology behind their queries.</p>
+      </header>
+
+      <div class="project-preview query-demo" id="query-demo">
+        <div class="demo-title">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6" aria-hidden="true">
+            <path d="M7 45C27 45 21 19 40 19h17M7 19h12c20 0 15 26 38 26"/>
+            <path stroke="#c2e6ff" stroke-width="3" d="M11 26v12m8-12v9m26-6v9m8-12v12"/>
+          </svg>
+          <strong data-zh="科研助手">Research Assistant</strong>
+          <span data-zh="模拟数据">Synthetic data</span>
+        </div>
+        <fieldset class="query-switch" aria-label="Compare two questions" data-zh-aria-label="对比两个问题">
+          <label><input type="radio" name="question" id="coverage"><svg class="icon" aria-hidden="true"><use href="#i-product"/></svg> <span data-zh="产品覆盖范围">Product coverage</span></label>
+          <label><input type="radio" name="question" id="observations" checked><svg class="icon" aria-hidden="true"><use href="#i-run"/></svg> <span data-zh="分析结果">Run results</span></label>
+        </fieldset>
+        <div class="query-answer" aria-live="polite" aria-atomic="true">
+          <p class="query-question">
+            <span class="coverage" data-zh="Panel v2 设计时覆盖了哪些靶标？">Which targets does Panel v2 cover?</span>
+            <span class="observations" data-zh="第 07 次分析中，各靶标的支持读段数是多少？">How many reads supported each target in Run&nbsp;07?</span>
+          </p>
+          <div class="query-graph">
+            <div class="query-node">
+              <svg class="icon coverage" aria-hidden="true"><use href="#i-product"/></svg>
+              <svg class="icon observations" aria-hidden="true"><use href="#i-run"/></svg>
+              <strong class="coverage">Panel v2</strong>
+              <strong class="observations" data-zh="分析 07">Run 07</strong>
+              <span class="coverage" data-zh="产品版本">Product version</span>
+              <span class="observations" data-zh="样本分析">Sample analysis</span>
+            </div>
+            <svg class="query-edges" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 60H120M0 60C62 60 52 0 120 0M0 60C62 60 52 120 120 120"/>
+            </svg>
+            <ul>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+                <span data-zh="靶标 A">Target A</span>
+                <span class="coverage" data-zh="已覆盖">Covered</span>
+                <span class="observations" data-zh="24 条读段">24 reads</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+                <span data-zh="靶标 B">Target B</span>
+                <span class="coverage" data-zh="已覆盖">Covered</span>
+                <span class="observations" data-zh="0 条读段">0 reads</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+                <span data-zh="靶标 C">Target C</span>
+                <span class="coverage" data-zh="已覆盖">Covered</span>
+                <span class="observations missing" data-zh="未记录">Not recorded</span>
+              </li>
+            </ul>
+          </div>
+          <p class="query-note">
+            <span class="coverage" data-zh="三个靶标都在设计范围内。切换到「分析结果」可查看这次实际记录的数值。">All three targets are in the design. Switch to Run results to see what the analysis recorded.</span>
+            <span class="observations" data-zh="靶标 B 的实测值为零。靶标 C 缺少记录，无法判断读段数。">Target B has a measured count of zero. For C, the count is unknown.</span>
+          </p>
+        </div>
+        <div class="query-provenance">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="语义版本 0.1.14">Release 0.1.14</span></span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg> <span data-zh="数据修订版 42">Data revision 42</span></span>
+          <span>SQL</span>
+        </div>
+      </div>
+
+      <section class="project-figure" id="semantic-layer">
+        <header>
+          <span aria-hidden="true">01</span>
+          <div>
+            <h2 data-zh="语义层">Semantic layer</h2>
+            <p data-zh="研究人员说的「靶标」是什么？在本体中，我把它建模为某个实体在特定产品版本中扮演的角色。产品设计决定要检测什么，每次分析则单独记录实际观测值。">What does a researcher mean by “target”? In the ontology, I model it as a role an entity plays for a particular product version. The design says what to look for. Each analysis records what we observed.</p>
+          </div>
+        </header>
+        <div class="project-examples">
+          <div>
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <rect x="15" y="4" width="39" height="19" rx="4"/><rect x="15" y="33" width="39" height="19" rx="4"/>
+              <path d="M16 11h37M16 40h37M26 11v12m0 17v12M54 14h12c12 0 10 14 24 14h12M54 43h12c12 0 10-15 24-15"/>
+              <path d="M114 8h23m-20 0v29a9 9 0 0 0 18 0V8m-18 17h18m-18-9h5m-5 17h5"/>
+            </svg>
+            <strong data-zh="记录标识">Record identity</strong>
+            <span data-zh="模拟样本和父表记录共用一个键。两行数据代表同一个样本。">A mock sample inherits its parent row’s key. Two rows describe one sample.</span>
+          </div>
+          <div class="fit-focus">
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <path d="m32 9 21 10-21 10-21-10zM11 28l21 10 21-10M11 37l21 10 21-10M64 28h32m-5-5 5 5-5 5"/>
+              <circle cx="128" cy="28" r="19"/><circle cx="128" cy="28" r="11"/><circle cx="128" cy="28" r="3" fill="currentColor"/>
+            </svg>
+            <strong data-zh="对象属性">Object property</strong>
+            <span data-zh="「覆盖」把产品版本与靶标关联起来。两者各有自己的标识。">“Covers” links a product version to a target. Each has its own identity.</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <path d="M8 28h11l6-16 9 33 7-17h10M61 28h25m-5-5 5 5-5 5"/>
+              <rect x="98" y="11" width="48" height="34" rx="6"/><rect x="116" y="19" width="12" height="18" rx="6"/><path d="m118 34 8-12"/>
+            </svg>
+            <strong data-zh="数据属性">Data property</strong>
+            <span data-zh="读段数是观测记录的数值。我用 NULL 保留缺失值，让实测的零有明确含义。">A read count describes an observation. I preserve missing counts as NULL so zero keeps its meaning.</span>
+          </div>
+        </div>
+        <details class="project-notes">
+          <summary><span data-zh="我如何核对映射并验证本体版本">How I check mappings and test a release</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-zh="我对照工作簿、SQLAlchemy 的表关系和研究人员的定义，逐列判断其含义。例如，模拟样本表的外键用于继承。若把它映射成两个样本之间的关系，就会凭空多出一个样本。">I compare each workbook field with the SQLAlchemy relationships and the researcher’s definition. For the mock sample, treating the inheritance key as a link between samples would invent a second sample.</p>
+          <p data-zh="领域专家审核具体提案后，我将获批的变更同步到本体库。编译器从同一个快照生成 OWL 2 QL 本体和查询目录。我分别检查本体是否符合 OWL 规范、正反例是否通过预期的 SHACL 校验，以及映射能否回答研究人员的问题。发布还需单独审核。">After a scientist reviews a proposal, I sync the approved changes to the Ontology Store. The compiler builds the OWL 2 QL ontology and query catalog from one snapshot. I check the OWL profile, test SHACL constraints with valid and deliberately invalid examples, and verify queries against expected answers before release review.</p>
+          <p data-zh="在 0.1.14 版中，我们对 52 张表做出了 356 项字段分类判断，其中 8 张表的 57 列进入了发布的映射。明确字段的含义只是第一步，查询还需要经过验证的映射。">For release 0.1.14, we classified 356 columns across 52 tables. The published mappings covered 57 columns in 8 tables. A field can have a clear definition long before a query can use it.</p>
+        </details>
+      </section>
+
+      <section class="project-figure" id="data-curation">
+        <header>
+          <span aria-hidden="true">02</span>
+          <div>
+            <h2 data-zh="数据整理">Data curation</h2>
+            <p data-zh="我需要保留两类信息。工作簿记录实验中发生了什么，研究人员还需要写清楚，哪些证据让他们做出了决定。">A workbook can tell me what happened in an experiment. To understand why the team made a decision, I also need the researcher’s reasoning.</p>
+          </div>
+        </header>
+        <div class="curation-step">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><span data-zh="ETL、PostgreSQL 与 SQLAlchemy ORM">ETL, PostgreSQL &amp; SQLAlchemy ORM</span></h3>
+          <p data-zh="我用 Python 统一工作簿表头、校验引用，再用 SQLAlchemy 将样本、分析和观测值分别写入 PostgreSQL 的不同表。难点在于把每次生信分析对应到正确的湿实验记录。为此，我用分析、运行和文库三个编号组合出双方共用的数据批次标识。">I use Python to normalize workbook headers and check references, then load samples, analyses and observations into separate PostgreSQL tables with SQLAlchemy. To match each analysis to the right wet-lab record, I reconstruct the lab’s data batch ID from three fields.</p>
+          <div class="batch-key" role="group" aria-label="Example data batch identifier" data-zh-aria-label="数据批次标识示例">
+            <div><span data-zh="分析编号">Analysis ID</span><code>A04</code></div>
+            <div><span data-zh="运行编号">Run ID</span><code>R07</code></div>
+            <div><span data-zh="文库编号">Library ID</span><code>L02</code></div>
+            <div><span data-zh="数据批次标识">Data batch ID</span><code>A04-R07-L02</code></div>
+          </div>
+        </div>
+        <div class="curation-step">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg><span data-zh="编写决策批次">Authoring a Decision Run</span></h3>
+          <p data-zh="一次决策可能涉及多个数据批次。我请专家写下目标与假设、实验设计、判断标准、观察与结论，以及这条经验在什么条件下还能复用。决策批次技能会找出推理中缺失的环节，向作者追问。">One decision can draw on several batches. I ask the expert to record the goal and assumptions, design, criteria, observations and conclusions, and when the lesson applies again. The Decision Run Skill turns gaps in that reasoning into questions for the author.</p>
+          <dl class="decision-example">
+            <dt data-zh="草稿示例">Example draft</dt>
+            <dd data-zh="「我们选了 B 方案，因为它的表现更好。」">“We picked B because it performed better.”</dd>
+            <dt data-zh="技能追问">Skill follow-up</dt>
+            <dd data-zh="「哪个指标更好？和什么比？什么结果会让你改变选择？」">“Which metric improved, compared with what? What result would have changed your choice?”</dd>
+          </dl>
+          <details class="project-notes">
+            <summary><span data-zh="每一轮修订如何进行">What happens in a revision round?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <p data-zh="决策批次技能读取草稿副本，整理上轮回答和同事批注，查找推理缺口，再对照只读参考表核对实例、术语、指标、规则和引用。它把影响判断或适用范围的问题按优先级合并到一份 Word 问卷里。">The Decision Run Skill works on a copy. It reconciles previous answers and comments, finds gaps in the reasoning, then checks instances, terms, metrics, rules and citations against a read-only reference. It groups open questions that affect the decision or its scope into a prioritized Word questionnaire.</p>
+            <p data-zh="专家给出阈值、解释和结论，并亲自修改原文。技能返回修改建议，把新术语、指标和规则写入提案工作簿，留待审核。在语义版本 0.1.14 中，这些专家判断仍保留在文档里，尚未进入可查询的知识图谱。">The expert supplies the thresholds and conclusions and edits the original. The Skill suggests changes and records new terms, metrics and rules in a proposal workbook for review. Release 0.1.14 keeps these authored decisions outside the queryable knowledge graph.</p>
+          </details>
+        </div>
+      </section>
+      <section class="project-figure" id="applications">
+        <header>
+          <span aria-hidden="true">03</span>
+          <div>
+            <h2 data-zh="应用">Applications</h2>
+            <p data-zh="两款应用通过实验工作簿衔接。实验人员可以随时修改草稿。工作簿导出、校验并入库后，研究人员就可以查询这些数据了。">The experiment workbook connects the two apps. Lab staff can edit a draft freely. Researchers can query the records once ETL validates and loads the exported workbook.</p>
+          </div>
+        </header>
+        <div class="app-pair">
+          <article id="template-builder">
+            <svg viewBox="0 0 230 92" aria-hidden="true">
+              <rect x="23" y="19" width="96" height="64" rx="6"/>
+              <rect x="32" y="10" width="96" height="64" rx="6"/>
+              <path d="M32 28h96M43 19h28M42 40l3 3 6-7m-9 15 3 3 6-7m-9 15 3 3 6-7M61 40h48m-48 11h34m-34 11h41"/>
+              <path class="highlight" d="M115 47h38m-6-6 6 6"/>
+              <path class="highlight" d="M166 21h28l12 12v40h-40zM194 21v12h12m-32 8h24v23h-24zM174 49h24m-24 7h24m-16-15v23"/>
+            </svg>
+            <h3 data-zh="模板构建器">Template Builder</h3>
+            <p data-zh="实验人员选择可复用的模板和试剂批号，填写实验记录。导出前，系统检查工作簿能否通过 ETL 校验。每次成功导出都会留下不可变的快照和审计记录，日后即使修改模板，也能查到当时使用的版本。">Operators select a reusable template, choose reagent lots and fill in the session. Before export, the app checks the workbook for ETL compatibility. Each export saves an immutable snapshot and an audit event so later template edits leave the original record intact.</p>
+          </article>
+          <article id="research-assistant">
+            <svg viewBox="0 0 230 92" aria-hidden="true">
+              <path d="M26 12h102q6 0 6 6v25q0 6-6 6H53L39 60V49H26q-6 0-6-6V18q0-6 6-6z"/>
+              <path d="M36 25h57M36 35h39m41-2v-1q0-2 2-3a4 4 0 1 0-6-4m4 13h.1"/>
+              <rect class="highlight" x="94" y="38" width="115" height="43" rx="6"/>
+              <path class="highlight" d="M107 51h23m-23 9h23m-23 9h23M141 51h20m-20 9h16m-16 9h20"/>
+              <circle class="highlight" cx="185" cy="60" r="11"/><path class="highlight" d="m180 60 3 3 7-7"/>
+            </svg>
+            <h3 data-zh="科研助手">Research Assistant</h3>
+            <p data-zh="科研助手通过 MCP 访问只读语义网关。遇到歧义时，助手先请用户澄清。网关依据已发布的查询目录验证查询方案，默认用 SQL 执行。结果标明数据类型、语义版本和数据修订版，方便研究人员核对依据。">The assistant uses MCP to reach a read-only semantic gateway. It asks for clarification when a term is ambiguous. The gateway checks the query plan against the released catalog and runs SQL by default. Typed results identify the semantic release and data revision behind each answer.</p>
+          </article>
+        </div>
+      </section>
+      <div class="project-action">
+        <strong data-zh="用能力问题检验本体">Testing the ontology with competency questions</strong>
+        <p data-zh="我们从一段决策文档中提炼了 12 个本体需要回答的问题。首次审查显示，0.1.14 版的词汇只能部分覆盖其中 6 个问题，另外 6 个完全没有覆盖。我们据此找出了需要和专家重新讨论的术语。Badger 演示用包裹配送的例子展示了这套流程。">We turned an excerpt from one decision document into 12 questions the ontology should answer. Our first audit found partial vocabulary coverage for six and none for the other six in release 0.1.14. That gave us specific gaps to take back to the experts. The Badger demo illustrates the workflow with parcel deliveries.</p>
+        <div class="project-links">
+          <a href="../../cq-workflow/index.html#/workflows/demo-workflow/versions/demo-version#mapping" data-zh-href="../../cq-workflow/index.html?lang=zh#/workflows/demo-workflow/versions/demo-version#mapping"><span data-zh="查看 Badger 工作流">Explore the Badger workflow</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame">
+    <a class="signoff" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+    <p><span data-zh="想聊聊 AI 在科研中的应用吗？">Want to talk about AI in research?</span> <a href="mailto:1262695860@qq.com" data-zh="欢迎联系我。">Get in touch.</a></p>
+    <nav aria-label="Contact" data-zh-aria-label="联系方式">
+      <a href="https://github.com/realityjunky" aria-label="GitHub"><svg class="github-icon" aria-hidden="true"><use href="../../assets/stack.svg#github"/></svg></a>
+      <a href="mailto:1262695860@qq.com" aria-label="Email" data-zh-aria-label="电子邮箱"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a href="../../Harrison-Xie-CV.pdf" aria-label="View CV" data-zh-aria-label="查看英文简历"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></a>
+    </nav>
+  </footer>
+
+  <a class="back" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <div class="toast" role="status"></div>
+  <dialog id="palette" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页">
+    <div class="search-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" aria-label="Search pages and commands" data-zh-aria-label="搜索页面和命令" placeholder="Search projects, experience, actions…" data-zh-placeholder="搜索项目、工作经历或操作…" autocomplete="off" autofocus>
+      <button type="button" aria-label="Close search" data-zh-aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Search results" data-zh-aria-label="搜索结果">
+      <a href="../../index.html#top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span data-zh="首页">Home</span></a>
+      <a href="../../index.html#about"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="关于我">About</span></a>
+      <a href="../../index.html#stack"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> <span data-zh="技术栈">Stack</span></a>
+      <a href="../../index.html#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="项目">Projects</span></a>
+      <a href="../badger/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
+      <a href="../badger/#cq-workflow"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="Badger · CQ 工作流在线演示">Badger · CQ workflow live demo</span></a>
+      <a href="#primevo"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="#semantic-layer"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="PrimEvo · 语义层与本体">PrimEvo · Semantic layer &amp; ontology</span></a>
+      <a href="#data-curation"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="PrimEvo · 数据整理、ETL 与决策批次">PrimEvo · Data curation, ETL &amp; Decision Runs</span></a>
+      <a href="#applications"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="PrimEvo · 模板构建器与科研助手">PrimEvo · Template Builder &amp; Research Assistant</span></a>
+      <a href="../../index.html#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="工作经历">Experience</span></a>
+      <a href="../../index.html#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> <span data-zh="教育经历">Education</span></a>
+      <a href="../../index.html#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="论文与专利">Publications &amp; patents</span></a>
+      <a href="../../Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
+      <a href="https://github.com/realityjunky"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> GitHub</a>
+      <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> <span data-zh="发邮件给谢泓禹">Email Harrison</span></a>
+      <button type="button" data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> <span data-zh="切换深色模式">Toggle dark mode</span></button>
+      <p hidden data-zh="没有找到匹配的结果。">No matches found.</p>
+    </nav>
+    <div class="key-help"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span><span data-zh="选择">Navigate</span> <kbd>↑</kbd> <kbd>↓</kbd> &nbsp; <span data-zh="确认">Go</span> <kbd>↵</kbd> &nbsp; <span data-zh="关闭">Close</span> <kbd>Esc</kbd></span></div>
+  </dialog>
+</body>
+</html>

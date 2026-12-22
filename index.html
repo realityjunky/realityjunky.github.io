@@ -149,7 +149,7 @@
       <ul class="bullets">
         <li><span data-zh="我在北京的予果生物担任">I’m a </span><strong data-zh="前沿部署 AI 工程师">forward-deployed AI engineer</strong><span data-zh="。我和研发人员、医学团队一起梳理日常工作流程，再和他们一起开发所需的软件。"> at HUGO Biotechnology in Beijing. I sit down with researchers and medical teams to understand how they work, then build software with them.</span></li>
         <li><span data-zh="我开发了">I built</span> <a href="projects/badger/">Badger</a><span data-zh="，让领域专家可以把操作流程写下来，交给 AI 智能体执行，并逐步审核关键决策。"> so experts can write down a procedure, run it with an AI agent and review the decisions along the way.</span></li>
-        <li><span data-zh="我负责的">I lead</span> <a href="#primevo">PrimEvo</a> <span data-zh="项目横跨四个部门。我们为科研数据建立统一的术语体系，方便研究人员查询数据。">across four departments. We’re giving researchers a shared vocabulary for querying their data.</span></li>
+        <li><span data-zh="我负责的">I lead</span> <a href="projects/primevo/">PrimEvo</a> <span data-zh="项目横跨四个部门。我们为科研数据建立统一的术语体系，方便研究人员查询数据。">across four departments. We’re giving researchers a shared vocabulary for querying their data.</span></li>
         <li><span data-zh="转向 AI 工程之前，我从事">Before AI engineering, I worked on </span><strong data-zh="肿瘤早筛">cancer screening</strong><span data-zh="研究，并开发了贝叶斯模型，用来区分真实突变与测序噪声。"> and built a Bayesian model to separate real mutations from sequencing noise.</span></li>
         <li data-zh="我的专业是化学工程。读硕士期间，我参与研发了一款微型胆固醇检测仪。">I started in chemical engineering. For my master’s, I worked on a miniature device for measuring cholesterol.</li>
       </ul>
@@ -203,7 +203,7 @@
     <section id="projects">
       <h2><span data-zh="项目">Projects</span><sup>(2)</sup></h2>
       <div class="project-grid">
-        <article class="badger-card" id="badger">
+        <article id="badger">
           <a href="projects/badger/" aria-labelledby="badger-name">
             <div class="poster" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="currentColor">
@@ -218,15 +218,17 @@
           </a>
         </article>
         <article id="primevo">
-          <div class="poster" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6">
-              <path d="M7 45C27 45 21 19 40 19h17M7 19h12c20 0 15 26 38 26"/>
-              <g stroke="#c2e6ff" stroke-width="3"><path d="M11 26v12m8-12v9m26-6v9m8-12v12"/></g>
-            </svg>PrimEvo
-          </div>
-          <h3>PrimEvo</h3>
-          <p data-zh="统一科研数据的术语体系">A shared vocabulary for research data</p>
-          <div class="tags"><span>PostgreSQL</span><span>OWL</span><span>MCP</span></div>
+          <a href="projects/primevo/" aria-labelledby="primevo-name">
+            <div class="poster" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6">
+                <path d="M7 45C27 45 21 19 40 19h17M7 19h12c20 0 15 26 38 26"/>
+                <g stroke="#c2e6ff" stroke-width="3"><path d="M11 26v12m8-12v9m26-6v9m8-12v12"/></g>
+              </svg>PrimEvo
+            </div>
+            <h3 id="primevo-name">PrimEvo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+            <p data-zh="为科研数据建立统一的术语体系">A shared vocabulary for research data</p>
+            <div class="tags"><span data-zh="本体">Ontology</span><span>ETL</span><span>PostgreSQL</span><span>MCP</span></div>
+          </a>
         </article>
       </div>
     </section>
@@ -379,7 +381,10 @@
       <a href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="项目">Projects</span></a>
       <a href="projects/badger/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
       <a href="projects/badger/#cq-workflow"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="Badger · CQ 工作流在线演示">Badger · CQ workflow live demo</span></a>
-      <a href="#primevo"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="projects/primevo/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="projects/primevo/#semantic-layer"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="PrimEvo · 语义层与本体">PrimEvo · Semantic layer &amp; ontology</span></a>
+      <a href="projects/primevo/#data-curation"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="PrimEvo · 数据整理、ETL 与决策批次">PrimEvo · Data curation, ETL &amp; Decision Runs</span></a>
+      <a href="projects/primevo/#applications"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="PrimEvo · 模板构建器与科研助手">PrimEvo · Template Builder &amp; Research Assistant</span></a>
       <a href="#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="工作经历">Experience</span></a>
       <a href="#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> <span data-zh="教育经历">Education</span></a>
       <a href="#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="论文与专利">Publications &amp; patents</span></a>
