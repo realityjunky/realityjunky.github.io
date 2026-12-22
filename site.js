@@ -9,6 +9,21 @@ const cover = document.querySelector(".cover");
 const languageButtons = document.querySelectorAll("#language button");
 const isChinese = () => page.lang === "zh-CN";
 
+const pauseIntro = document.querySelector("#pause-intro");
+pauseIntro.addEventListener("click", () => {
+  const intro = pauseIntro.closest(".intro");
+  const paused = intro.classList.toggle("paused");
+  pauseIntro.setAttribute("aria-pressed", paused);
+  if (paused) {
+    const pairs = intro.querySelectorAll(".intro-pair");
+    for (const pair of pairs) {
+      const [cycle] = pair.getAnimations();
+      const interval = cycle.effect.getTiming().duration / pairs.length;
+      cycle.currentTime = Math.floor(cycle.currentTime / interval) * interval;
+    }
+  }
+});
+
 const stack = document.querySelector("#stack");
 const pauseStack = document.querySelector("#pause-stack");
 for (const row of stack.querySelectorAll(".tool-row")) {
