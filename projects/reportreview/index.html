@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-zh="ReportReview · 谢泓禹">ReportReview · Hongyu(Harrison) Xie</title>
+  <meta name="description" data-zh-content="了解 ReportReview 如何辅助审核病原测序报告、在院内离线推理，并浏览脱敏后的复核工作簿。" content="Explore ReportReview, an offline assistant for reviewing pathogen sequencing reports, and compare de-identified records in the interactive workbook.">
+  <link rel="canonical" href="https://realityjunky.github.io/projects/reportreview/">
+  <link rel="icon" href="../../assets/hx.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const page = document.documentElement;
+      page.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      page.dataset.accent = localStorage.getItem("accent") || "coral";
+      if (localStorage.getItem("language") === "zh-CN") page.lang = "zh-CN";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="reportreview.css">
+  <script src="../../site.js" defer></script>
+  <script src="workbook.js" defer></script>
+</head>
+<body class="project-page">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-hx" viewBox="0 0 85 56"><path fill="currentColor" stroke="none" d="M4 0h5q4 0 4 4v14q0 4 4 4h5q4 0 4-4V4q0-4 4-4h5q4 0 4 4v48q0 4-4 4h-5q-4 0-4-4V38q0-4-4-4h-5q-4 0-4 4v14q0 4-4 4H4q-4 0-4-4V4Q0 0 4 0ZM49 0h6q4 0 4 4v8q0 4 4 4h4q4 0 4-4V4q0-4 4-4h6q4 0 4 4v12q0 4-4 4h-3q-4 0-4 4v8q0 4 4 4h3q4 0 4 4v12q0 4-4 4h-6q-4 0-4-4v-8q0-4-4-4h-4q-4 0-4 4v8q0 4-4 4h-6q-4 0-4-4V40q0-4 4-4h3q4 0 4-4v-8q0-4-4-4h-3q-4 0-4-4V4Q45 0 49 0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-4 7-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m0 6a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2" transform="translate(.5 1) scale(.96)"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3m-9 0v14M17 7v14"/></symbol>
+    <symbol id="i-degree" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM6 12v5q6 5 12 0v-5m4-2v7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="m8 14 3 3 5-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><path d="M5 20v-3H4q-2 0-2-2V5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9zM10 8a2 2 0 1 1 3 1.7l-1 .8m0 3h.01"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+
+  <header class="bar">
+    <div class="frame toolbar">
+      <a class="brand" href="../../index.html" aria-label="Home" data-zh-aria-label="首页"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+      <nav id="navigation" aria-label="Main" data-zh-aria-label="主导航">
+        <a href="../../index.html#projects" data-zh="项目">Projects</a>
+        <a href="../../index.html#experience" data-zh="工作经历">Experience</a>
+        <a href="../../Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
+      </nav>
+      <div id="language" role="group" aria-label="Language" data-zh-aria-label="语言">
+        <button type="button" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" lang="zh-CN" aria-pressed="false" aria-label="简体中文">中文</button>
+      </div>
+      <button type="button" id="search" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> <span data-zh="搜索…">Search…</span><kbd id="modifier">⌘</kbd><kbd>K</kbd>
+      </button>
+      <button type="button" id="accent" role="switch" aria-checked="true" aria-label="Coral accent" data-zh-aria-label="珊瑚色主题" title="Toggle accent color" data-zh-title="切换主题色"></button>
+      <button type="button" id="theme" aria-label="Dark mode" data-zh-aria-label="深色模式" aria-pressed="false" title="Toggle dark mode" data-zh-title="切换深色模式"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-zh-aria-label="导航菜单"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="frame">
+    <nav class="project-nav" aria-label="Project navigation" data-zh-aria-label="项目导航">
+      <div>
+        <a href="../../index.html#projects"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> <span data-zh="项目">Projects</span></a>
+        <button type="button" id="copy-project" aria-label="Copy project link" data-zh-aria-label="复制项目链接" title="Copy project link" data-zh-title="复制项目链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+        <a href="../badger/">Badger <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </nav>
+    <section id="reportreview" aria-labelledby="reportreview-title">
+      <header class="project-heading">
+        <h1 id="reportreview-title">ReportReview</h1>
+        <p data-zh="我开发了在医院内网离线运行的 ReportReview，把病原测序结果与病历证据放在一起，帮助审核人员判断哪些检出值得优先核查。">I built ReportReview to help hospital teams decide which sequencing findings to check first. It brings clinical evidence into the review and runs offline inside the hospital.</p>
+      </header>
+
+      <section class="project-preview workbook" id="workbook" aria-labelledby="workbook-title">
+        <div class="workbook-bar">
+          <svg class="icon" aria-hidden="true"><use href="#i-review"/></svg>
+          <h2 id="workbook-title" data-zh="复核工作簿">Review workbook</h2>
+          <span data-zh="已脱敏">De-identified</span>
+        </div>
+        <div class="sheet-controls" hidden>
+          <label>
+            <select aria-label="Choose worksheet" data-zh-aria-label="选择工作表">
+              <option value="sequencing" data-zh="测序结果">Sequencing results</option>
+              <option value="summary" data-zh="汇总">Summary</option>
+              <option value="labs" data-zh="检验与微生物">Lab tests &amp; microbiology</option>
+              <option value="chart" data-zh="文书体征与医嘱">Notes, vital signs &amp; orders</option>
+              <option value="audit" data-zh="检验项目审计">Lab test audit</option>
+              <option value="analysis" data-zh="探索分析">Timing analysis</option>
+              <option value="guide" data-zh="使用说明">Priority guide</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </label>
+          <span class="sheet-position" aria-live="polite"></span>
+          <button type="button" aria-label="Previous sheet" data-zh-aria-label="上一张工作表"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" aria-label="Next sheet" data-zh-aria-label="下一张工作表"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="sheet" id="sequencing">
+          <div class="review-filter" hidden>
+            <span data-zh="核查优先级">Review priority</span>
+            <label><input type="checkbox" aria-controls="findings"> <span data-zh="仅显示变化">Changes only</span></label>
+          </div>
+          <div class="sheet-scroll" role="region" aria-labelledby="sequencing-caption" tabindex="0">
+            <table id="findings">
+              <caption id="sequencing-caption"><span data-zh="测序结果">Sequencing results</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="资料充分性">Evidence</span></th><th scope="col"><span data-zh="初评">First pass</span></th><th scope="col"><span data-zh="加入指标后">With metrics</span></th><th scope="col"><span data-zh="人工原判">Original call</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span data-zh="可初评">Sufficient</span></th><td><span class="priority">3<span class="priority-meter" aria-hidden="true" style="--level: 3"></span></span></td><td><span class="priority changed">4<span class="priority-meter" aria-hidden="true" style="--level: 4"></span><span aria-hidden="true">↑</span></span></td><td><span data-zh="阳性">Positive</span></td></tr>
+                <tr><th scope="row"><span data-zh="可初评">Sufficient</span></th><td><span class="priority">3<span class="priority-meter" aria-hidden="true" style="--level: 3"></span></span></td><td><span class="priority changed">2<span class="priority-meter" aria-hidden="true" style="--level: 2"></span><span aria-hidden="true">↓</span></span></td><td><span data-zh="疑似">Suspected</span></td></tr>
+                <tr><th scope="row"><span data-zh="可初评">Sufficient</span></th><td><span class="priority">4<span class="priority-meter" aria-hidden="true" style="--level: 4"></span></span></td><td><span class="priority">4<span class="priority-meter" aria-hidden="true" style="--level: 4"></span></span></td><td><span data-zh="阳性">Positive</span></td></tr>
+                <tr><th scope="row"><span data-zh="资料不足">Limited</span></th><td><span class="priority">3<span class="priority-meter" aria-hidden="true" style="--level: 3"></span></span></td><td><span class="priority">3<span class="priority-meter" aria-hidden="true" style="--level: 3"></span></span></td><td><span data-zh="阳性">Positive</span></td></tr>
+                <tr><th scope="row"><span data-zh="可初评">Sufficient</span></th><td><span class="priority">1<span class="priority-meter" aria-hidden="true" style="--level: 1"></span></span></td><td><span class="priority">1<span class="priority-meter" aria-hidden="true" style="--level: 1"></span></span></td><td><span data-zh="阴性">Negative</span></td></tr>
+                <tr><th scope="row"><span data-zh="可初评">Sufficient</span></th><td><span class="priority">5<span class="priority-meter" aria-hidden="true" style="--level: 5"></span></span></td><td><span class="priority">5<span class="priority-meter" aria-hidden="true" style="--level: 5"></span></span></td><td><span data-zh="阳性">Positive</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="审核人员先按 1 至 5 级给出核查优先级，再结合特异性序列数、相对丰度和覆盖度复评。分数越高，越先核查。两轮结束后才查看人工原判。">Reviewers scored each finding from 1 to 5, then reconsidered it with the specific read count, relative abundance and coverage. Higher scores mean earlier review. Reviewers saw the original call only after both passes.</span></p>
+        </div>
+        <div class="sheet" id="summary">
+          <div class="sheet-scroll" role="region" aria-labelledby="summary-caption" tabindex="0">
+            <table>
+              <caption id="summary-caption"><span data-zh="汇总">Summary</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="标本分组">Specimen group</span></th><th scope="col"><span data-zh="检出条数">Findings</span></th><th scope="col"><span data-zh="证据摘录">Excerpts</span></th><th scope="col"><span data-zh="完整证据">Full text</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span data-zh="呼吸道">Respiratory</span></th><td>1–3</td><td><span data-zh="有">Present</span></td><td><span data-zh="有">Present</span></td></tr>
+                <tr><th scope="row"><span data-zh="血液">Blood</span></th><td>1–3</td><td><span data-zh="无">Absent</span></td><td><span data-zh="无">Absent</span></td></tr>
+                <tr><th scope="row"><span data-zh="血液">Blood</span></th><td>4–7</td><td><span data-zh="有">Present</span></td><td><span data-zh="有">Present</span></td></tr>
+                <tr><th scope="row"><span data-zh="未记录">Unrecorded</span></th><td>0</td><td><span data-zh="有">Present</span></td><td><span data-zh="有">Present</span></td></tr>
+                <tr><th scope="row"><span data-zh="其他">Other</span></th><td>1–3</td><td><span data-zh="有">Present</span></td><td><span data-zh="有">Present</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="每行展示标本分组和该记录关联的测序检出条数。后两列仅标记原表中是否有证据文本。">Each row shows a specimen group and the number of sequencing findings linked to that record. The last two columns show whether the source contains supporting text.</span></p>
+        </div>
+        <div class="sheet" id="labs">
+          <div class="sheet-scroll" role="region" aria-labelledby="labs-caption" tabindex="0">
+            <table>
+              <caption id="labs-caption"><span data-zh="检验与微生物">Lab tests &amp; microbiology</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="原检验行数">Lab rows</span></th><th scope="col"><span data-zh="保留行数">Retained rows</span></th><th scope="col"><span data-zh="有具名培养的天数">Days with a named culture</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2,000–3,999</th><td>300–599</td><td>1</td></tr>
+                <tr><th scope="row">&lt;2,000</th><td>&lt;300</td><td>0</td></tr>
+                <tr><th scope="row">4,000+</th><td>600+</td><td>1</td></tr>
+                <tr><th scope="row">&lt;2,000</th><td>&lt;300</td><td>1</td></tr>
+                <tr><th scope="row">2,000–3,999</th><td>300–599</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="前两列展示检验数据筛选前后的行数范围。最后一列统计采样前有明确菌名的培养记录覆盖了几天。">Lab counts show how much data remained after screening. The last column counts days before sampling with a culture that named an organism.</span></p>
+        </div>
+        <div class="sheet" id="chart">
+          <div class="sheet-scroll" role="region" aria-labelledby="chart-caption" tabindex="0">
+            <table>
+              <caption id="chart-caption"><span data-zh="文书体征与医嘱">Notes, vital signs &amp; orders</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="文书选摘">Note excerpts</span></th><th scope="col"><span data-zh="核心体征行数">Vital sign rows</span></th><th scope="col"><span data-zh="抗感染医嘱行数">Antimicrobial orders</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">7+</th><td>50–149</td><td>1–6</td></tr>
+                <tr><th scope="row">1–6</th><td>1–49</td><td>1–6</td></tr>
+                <tr><th scope="row">7+</th><td>50–149</td><td>7+</td></tr>
+                <tr><th scope="row">1–6</th><td>50–149</td><td>7+</td></tr>
+                <tr><th scope="row">7+</th><td>150+</td><td>7+</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="各列为采样前的文书选摘、可用核心体征和全身抗感染医嘱的数量区间。仅凭采样日期无法确定审核时能否看到结果。">These ranges count pre-sampling note excerpts, usable vital sign records and systemic antimicrobial orders. A collection date alone cannot establish when a result was visible.</span></p>
+        </div>
+        <div class="sheet" id="audit">
+          <div class="sheet-scroll" role="region" aria-labelledby="audit-caption" tabindex="0">
+            <table>
+              <caption id="audit-caption"><span data-zh="检验项目审计">Lab test audit</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="检验项目">Test</span></th><th scope="col"><span data-zh="筛选方式">Selection</span></th><th scope="col"><span data-zh="源行数">Source</span></th><th scope="col"><span data-zh="保留行数">Retained</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span data-zh="白细胞">White blood cells</span></th><td><span data-zh="附表保留">On list</span></td><td>1,362</td><td>1,362</td></tr>
+                <tr><th scope="row"><span data-zh="淋巴细胞绝对值">Lymphocyte count</span></th><td><span data-zh="附表保留">On list</span></td><td>1,425</td><td>1,425</td></tr>
+                <tr><th scope="row"><span data-zh="乳酸">Lactate</span></th><td><span data-zh="补充部分标本">Selected samples</span></td><td>2,999</td><td>2,580</td></tr>
+                <tr><th scope="row"><span data-zh="快速C-反应蛋白">Rapid CRP</span></th><td><span data-zh="补充保留">Added in review</span></td><td>83</td><td>83</td></tr>
+                <tr><th scope="row"><span data-zh="快速总胆红素">Rapid bilirubin</span></th><td><span data-zh="补充部分标本">Selected samples</span></td><td>980</td><td>61</td></tr>
+                <tr><th scope="row"><span data-zh="红细胞压积">Hematocrit</span></th><td><span data-zh="省略">Excluded</span></td><td>3,110</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="行数来自整张检验表。审核人员按参考清单筛选后，再补充保留部分项目或特定标本。">Counts cover the full lab test sheet. Reviewers used a reference list, then added tests or specific specimen types after review.</span></p>
+        </div>
+        <div class="sheet" id="analysis">
+          <div class="sheet-scroll" role="region" aria-labelledby="analysis-caption" tabindex="0">
+            <table>
+              <caption id="analysis-caption"><span data-zh="探索分析">Timing analysis</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="记录类型">Record type</span></th><th scope="col"><span data-zh="采样前">Before</span></th><th scope="col"><span data-zh="采样日">Day 0</span></th><th scope="col"><span data-zh="采样后">After</span></th><th scope="col"><span data-zh="合计">Total</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span data-zh="文书">Notes</span></th><td>970</td><td>151</td><td>1,245</td><td>2,366</td></tr>
+                <tr><th scope="row"><span data-zh="检验结果">Lab tests</span></th><td>26,504</td><td>5,418</td><td>37,913</td><td>69,835</td></tr>
+                <tr><th scope="row"><span data-zh="微生物结果">Microbiology</span></th><td>642</td><td>196</td><td>883</td><td>1,721</td></tr>
+                <tr><th scope="row"><span data-zh="生命体征">Vital signs</span></th><td>3,652</td><td>565</td><td>8,669</td><td>12,886</td></tr>
+                <tr><th scope="row"><span data-zh="医嘱">Orders</span></th><td>5,405</td><td>995</td><td>6,609</td><td>13,009</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="测序队列中的原始行数，按采样日前后合并统计。采样后的记录仅用于事后复核，不纳入此前的判断。">Source rows in the sequencing cohort, grouped around the sampling day. Later records help evaluate an earlier review. They stay out of its evidence.</span></p>
+        </div>
+        <div class="sheet" id="guide">
+          <div class="sheet-scroll" role="region" aria-labelledby="guide-caption" tabindex="0">
+            <table>
+              <caption id="guide-caption"><span data-zh="使用说明">Priority guide</span></caption>
+              <thead>
+                <tr><th scope="col"><span data-zh="核查优先级">Priority</span></th><th scope="col"><span data-zh="分级含义">Meaning</span></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="priority">5<span class="priority-meter" aria-hidden="true" style="--level: 5"></span></span></th><td><span data-zh="多项证据相互印证">Multiple sources agree</span></td></tr>
+                <tr><th scope="row"><span class="priority">4<span class="priority-meter" aria-hidden="true" style="--level: 4"></span></span></th><td><span data-zh="临床高度吻合">Strong clinical fit</span></td></tr>
+                <tr><th scope="row"><span class="priority">3<span class="priority-meter" aria-hidden="true" style="--level: 3"></span></span></th><td><span data-zh="致病意义待定">Clinical significance unclear</span></td></tr>
+                <tr><th scope="row"><span class="priority">2<span class="priority-meter" aria-hidden="true" style="--level: 2"></span></span></th><td><span data-zh="仅作补充线索">Supporting clue only</span></td></tr>
+                <tr><th scope="row"><span class="priority">1<span class="priority-meter" aria-hidden="true" style="--level: 1"></span></span></th><td><span data-zh="倾向背景信号">Likely background signal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><span data-zh="分级用于安排核查顺序。任何级别都可能存在资料不足，审核人员会单独评估资料充分性。">These levels set the order of review. A finding can have limited evidence at any level. The reviewer checks evidence sufficiency separately.</span></p>
+        </div>
+      </section>
+      <p class="privacy-note" data-zh="各表独立选取示例行。已移除身份标识、日期、人口信息、物种名称和病历原文。个案计数按区间展示，汇总表保留统计值。">Rows are sampled independently across sheets. I removed identifiers, dates, demographics, organism names and clinical text. Individual counts appear in ranges. The audit and timing tables retain aggregate counts.</p>
+
+      <section class="project-figure" id="clinical-review">
+        <header>
+          <span aria-hidden="true">01</span>
+          <div>
+            <h2 data-zh="智能辅助阅报">AI-assisted report review</h2>
+            <p data-zh="宏基因组测序（mNGS）检出了某种微生物，它能解释患者的表现吗？我把测序信号的可靠性、患者感染的可能性和每项检出的临床意义拆开评估，让医生看到判断的依据。">A metagenomic sequencing (mNGS) report can identify an organism. Does it explain the patient’s illness? I separated the reliability of the signal, the likelihood of infection and the relevance of each finding so clinicians can review the evidence for each judgment.</p>
+          </div>
+        </header>
+        <div class="project-examples">
+          <div>
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <rect x="22" y="8" width="35" height="40" rx="5"/><path d="M30 18h19M30 26h19M30 34h10M65 28h20m-5-5 5 5-5 5"/>
+              <circle cx="113" cy="28" r="19"/><path d="M113 16v12l8 4"/>
+            </svg>
+            <strong data-zh="还原阅报时点">Set the review time</strong>
+            <span data-zh="核对患者与标本，确认当时已回报的检验结果和可见的病历。">Match the patient and specimen. Check which results and notes were available at review.</span>
+          </div>
+          <div class="fit-focus">
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <path d="M11 30h13l6-9 7 20 11-31 9 22 7-10 5 8h10"/><circle cx="103" cy="24" r="18"/><path d="m116 37 14 14M94 24l6 6 11-12"/>
+            </svg>
+            <strong data-zh="核查检出信号">Check signal quality</strong>
+            <span data-zh="标出可能的背景信号、污染和证据冲突，保留不确定项。">Flag possible background noise, contamination and conflicting evidence. Keep uncertainty visible.</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 56" aria-hidden="true">
+              <circle cx="38" cy="15" r="10"/><path d="M18 50v-5a20 14 0 0 1 40 0v5M72 14h33M72 26h22M72 38h22"/>
+              <circle cx="123" cy="29" r="17"/><path d="m115 29 6 6 10-12"/>
+            </svg>
+            <strong data-zh="医生复核">Clinician review</strong>
+            <span data-zh="医生对照支持和冲突证据，修订草稿并签发报告。">Clinicians weigh supporting and conflicting evidence, revise the draft and sign the report.</span>
+          </div>
+        </div>
+        <details>
+          <summary><span data-zh="智能体如何使用医院规则？">How does the agent use hospital rules?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-zh="我的设计将知识分为三层。微生物档案统一名称，经过审核的证据说明适用场景，规则表定义什么时候可以判断、什么时候需要暂缓。每次复核都记录当时的输入、证据出处、规则和模型版本，以及医生的修订。">My design uses three layers of knowledge. Organism profiles reconcile names. Reviewed evidence describes the situations where a claim applies. Decision tables specify when to apply a rule and when to defer. The review record keeps the inputs, sources, rule and model versions, and clinician edits together.</p>
+          <p data-zh="同一次复核中的多重感染评估与用药建议应使用同一时点的证据。若医生调整了对病因的判断，系统也需要标出受影响的建议，交由医生重新确认。">The proposed coinfection and treatment reviews use the same evidence cutoff. If a clinician revises the suspected cause, the associated ranking and treatment evidence need another review.</p>
+        </details>
+      </section>
+
+      <section class="project-figure" id="offline-inference">
+        <header>
+          <span aria-hidden="true">02</span>
+          <div>
+            <h2 data-zh="院内部署与离线推理">Private, on-site inference</h2>
+            <p data-zh="患者数据留在院内。我评估了 GB10 和 RTX PRO 5000 两种硬件。对于 27B 模型，我建议用两台 GB10 工作站各自运行检索、重排和生成服务。这样，一台停机时，另一台仍可独立完成整份报告。">Patient data stays inside the hospital. I compared GB10 and RTX PRO 5000 hardware. For a 27B model, I proposed two GB10 nodes, each running retrieval, reranking and generation. Either node can finish a report if the other goes offline.</p>
+          </div>
+        </header>
+        <figure class="capacity">
+          <figcaption data-zh="8 小时内所需的平均输出速度">Mean output rate required over an eight-hour shift</figcaption>
+          <div><span data-zh="100 份报告">100 reports</span><meter min="0" max="125" value="12.5" aria-hidden="true"></meter><strong>12.5 <span data-zh="词元/秒">tokens/s</span></strong></div>
+          <div><span data-zh="500 份报告">500 reports</span><meter min="0" max="125" value="62.5" aria-hidden="true"></meter><strong>62.5 <span data-zh="词元/秒">tokens/s</span></strong></div>
+          <div><span data-zh="1,000 份报告">1,000 reports</span><meter min="0" max="125" value="125" aria-hidden="true"></meter><strong>125 <span data-zh="词元/秒">tokens/s</span></strong></div>
+          <p data-zh="容量估算假设每份报告调用模型 6 次，每次输出 600 个词元。实际处理能力仍需用医院的报告队列验证。">These planning estimates assume six calls per report and 600 output tokens per call. Actual capacity needs testing against the hospital’s queue.</p>
+        </figure>
+        <details>
+          <summary><span data-zh="如何评估量化对审核质量的影响？">How do I test what quantization changes?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-zh="我把精度和模型选择分开比较。先固定同一批报告、提示词和 27B 模型，以 FP16 为基准比较 FP8 与 NVFP4。再选定精度，比较候选模型。">I vary precision first. I hold the reports, prompts and 27B model constant and compare FP8 and NVFP4 against an FP16 reference. Then I compare candidate models at the chosen precision.</p>
+          <p data-zh="我特别关注数值、单位和否定词能否准确保留，以及证据不足时模型是否会暂缓判断。评估方案同时记录首个词元的等待时间、吞吐量和医生修改草稿所需的时间。">I check whether numbers, units and negations survive extraction and whether the model defers when evidence is thin. The evaluation plan tracks time to first token, throughput and the time clinicians spend correcting drafts.</p>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <footer class="frame">
+    <a class="signoff" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg></a>
+    <p><span data-zh="想聊聊 AI 在科研中的应用吗？">Want to talk about AI in research?</span> <a href="mailto:1262695860@qq.com" data-zh="欢迎联系我。">Get in touch.</a></p>
+    <nav aria-label="Contact" data-zh-aria-label="联系方式">
+      <a href="https://github.com/realityjunky" aria-label="GitHub"><svg class="github-icon" aria-hidden="true"><use href="../../assets/stack.svg#github"/></svg></a>
+      <a href="mailto:1262695860@qq.com" aria-label="Email" data-zh-aria-label="电子邮箱"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a href="../../Harrison-Xie-CV.pdf" aria-label="View CV" data-zh-aria-label="查看英文简历"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg></a>
+    </nav>
+  </footer>
+
+  <a class="back" href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <div class="toast" role="status"></div>
+  <dialog id="palette" aria-label="Search portfolio" data-zh-aria-label="搜索个人主页">
+    <div class="search-row">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" aria-label="Search pages and commands" data-zh-aria-label="搜索页面和命令" placeholder="Search projects, experience, actions…" data-zh-placeholder="搜索项目、工作经历或操作…" autocomplete="off" autofocus>
+      <button type="button" aria-label="Close search" data-zh-aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Search results" data-zh-aria-label="搜索结果">
+      <a href="../../index.html#top"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span data-zh="首页">Home</span></a>
+      <a href="../../index.html#about"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="关于我">About</span></a>
+      <a href="../../index.html#stack"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> <span data-zh="技术栈">Stack</span></a>
+      <a href="../../index.html#projects"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="项目">Projects</span></a>
+      <a href="../badger/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
+      <a href="../badger/#cq-workflow"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="Badger · CQ 工作流在线演示">Badger · CQ workflow live demo</span></a>
+      <a href="../primevo/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="../primevo/#semantic-layer"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="PrimEvo · 语义层与本体">PrimEvo · Semantic layer &amp; ontology</span></a>
+      <a href="../primevo/#data-curation"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="PrimEvo · 数据整理、ETL 与决策批次">PrimEvo · Data curation, ETL &amp; Decision Runs</span></a>
+      <a href="../primevo/#applications"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="PrimEvo · 模板构建器与科研助手">PrimEvo · Template Builder &amp; Research Assistant</span></a>
+      <a href="#reportreview"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> ReportReview</a>
+      <a href="#workbook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="ReportReview · 脱敏复核工作簿演示">ReportReview · Review workbook demo</span></a>
+      <a href="../../index.html#experience"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="工作经历">Experience</span></a>
+      <a href="../../index.html#education"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg> <span data-zh="教育经历">Education</span></a>
+      <a href="../../index.html#publications"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="论文与专利">Publications &amp; patents</span></a>
+      <a href="../../Harrison-Xie-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> <span data-zh="查看英文简历">View CV</span></a>
+      <a href="https://github.com/realityjunky"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> GitHub</a>
+      <a href="mailto:1262695860@qq.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> <span data-zh="发邮件给谢泓禹">Email Harrison</span></a>
+      <button type="button" data-action="theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> <span data-zh="切换深色模式">Toggle dark mode</span></button>
+      <p hidden data-zh="没有找到匹配的结果。">No matches found.</p>
+    </nav>
+    <div class="key-help"><svg class="icon" aria-hidden="true"><use href="#i-hx"/></svg> <span><span data-zh="选择">Navigate</span> <kbd>↑</kbd> <kbd>↓</kbd> &nbsp; <span data-zh="确认">Go</span> <kbd>↵</kbd> &nbsp; <span data-zh="关闭">Close</span> <kbd>Esc</kbd></span></div>
+  </dialog>
+</body>
+</html>
