@@ -25,7 +25,9 @@ The importer reads only the manual's node descriptions and ten Skill summaries w
 
 ## Preview and check
 
-Serve the portfolio root with `python -m http.server 8000 --bind 127.0.0.1`. Open `http://127.0.0.1:8000/#badger`, follow **Live demo**, select a map step, open a question and inspect a Run. Check a deep link after a reload and try the language and theme controls. Publish the whole generated folder together, including the license notices.
+Serve the portfolio root with `python -m http.server 8000 --bind 127.0.0.1`. Open `http://127.0.0.1:8000/#projects`, choose **Badger**, then **Live demo**. Select a map step, open a question and inspect a Run. Check a deep link after a reload and try the language and theme controls. Publish the whole generated folder together, including the license notices.
+
+The project page at `projects/badger/index.html` uses static dashboard previews. If the map layout changes, refresh `assets/badger-map-en.webp` and `assets/badger-map-zh.webp` from the read-only demo in dark mode at 1120 × 684.
 
 The dashboard reads synthetic parcel records, public Badger sample responses and defaults from an isolated local test service used at build time. No account, private deployment, saved session or live data export is needed. Browser requests for records are answered in memory. Unknown paths and writes fail locally. A content security policy blocks connections and form submissions. UI preferences last until reload. The real dashboard's source, groups, prompts, notifications and settings may differ.
 

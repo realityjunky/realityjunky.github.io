@@ -9,8 +9,17 @@ const cover = document.querySelector(".cover");
 const languageButtons = document.querySelectorAll("#language button");
 const isChinese = () => page.lang === "zh-CN";
 
+if (location.protocol === "file:") {
+  for (const link of document.querySelectorAll('a[href^="projects/badger/"]')) {
+    link.pathname += "index.html";
+  }
+}
+if (location.hash === "#cq-workflow" && !document.getElementById("cq-workflow")) {
+  location.replace(document.querySelector('a[href$="#cq-workflow"]').href);
+}
+
 const pauseIntro = document.querySelector("#pause-intro");
-pauseIntro.addEventListener("click", () => {
+pauseIntro?.addEventListener("click", () => {
   const intro = pauseIntro.closest(".intro");
   const paused = intro.classList.toggle("paused");
   pauseIntro.setAttribute("aria-pressed", paused);
@@ -26,17 +35,17 @@ pauseIntro.addEventListener("click", () => {
 
 const stack = document.querySelector("#stack");
 const pauseStack = document.querySelector("#pause-stack");
-for (const row of stack.querySelectorAll(".tool-row")) {
+for (const row of stack?.querySelectorAll(".tool-row") ?? []) {
   const copy = row.querySelector(".tools").cloneNode(true);
   copy.setAttribute("aria-hidden", "true");
   row.append(copy);
 }
-stack.classList.add("scrolling");
-pauseStack.addEventListener("click", () => {
+stack?.classList.add("scrolling");
+pauseStack?.addEventListener("click", () => {
   pauseStack.setAttribute("aria-pressed", stack.classList.toggle("paused"));
 });
 
-cover.addEventListener("pointermove", event => {
+cover?.addEventListener("pointermove", event => {
   const bounds = cover.getBoundingClientRect();
   cover.style.setProperty("--pointer-x", (event.clientX - bounds.left) + "px");
   cover.style.setProperty("--pointer-y", (event.clientY - bounds.top) + "px");
@@ -91,12 +100,12 @@ function updateClock() {
     difference.textContent = "// " + (minutes ? delta + (minutes > 0 ? "ahead" : "behind") : "same time");
   }
 }
-setInterval(updateClock, 10000);
+if (document.querySelector("#local-time")) setInterval(updateClock, 10000);
 
 const email = document.querySelector("#email");
 const toast = document.querySelector(".toast");
 let dismissToast;
-document.querySelector("#copy").addEventListener("click", async () => {
+document.querySelector("#copy")?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(email.textContent);
     toast.textContent = isChinese() ? "邮箱地址已复制" : "Email copied";
@@ -109,6 +118,18 @@ document.querySelector("#copy").addEventListener("click", async () => {
   dismissToast = setTimeout(() => { toast.textContent = ""; }, 2200);
 });
 
+document.querySelector("#copy-project")?.addEventListener("click", async () => {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast.textContent = isChinese() ? "已复制项目链接" : "Project link copied";
+  } catch {
+    toast.textContent = url;
+  }
+  clearTimeout(dismissToast);
+  dismissToast = setTimeout(() => { toast.textContent = ""; }, 3000);
+});
+
 const palette = document.querySelector("#palette");
 const query = palette.querySelector("input");
 const experience = palette.querySelector('a[href="#experience"]');
@@ -119,7 +140,7 @@ const employers = [...document.querySelectorAll("#experience .entry")].map(entry
   link.addEventListener("click", () => { entry.querySelector("details").open = true; });
   return link;
 });
-experience.after(...employers);
+experience?.after(...employers);
 const commands = [...palette.querySelectorAll("nav a, nav button")];
 const searchTerms = new Map(commands.map(command => [
   command, (command.textContent + " " + (command.querySelector("[data-zh]")?.dataset.zh || "")).toLowerCase()
@@ -276,20 +297,22 @@ async function refreshContributions() {
   renderContributions();
 }
 
-try {
-  const saved = localStorage.getItem(contributionCache);
-  if (saved) {
-    contributions = validateCalendar(JSON.parse(saved));
-    calendarStatus = "cached";
-  }
-} catch {}
-refreshContributions();
-document.addEventListener("visibilitychange", refreshContributions);
+if (calendar) {
+  try {
+    const saved = localStorage.getItem(contributionCache);
+    if (saved) {
+      contributions = validateCalendar(JSON.parse(saved));
+      calendarStatus = "cached";
+    }
+  } catch {}
+  refreshContributions();
+  document.addEventListener("visibilitychange", refreshContributions);
+}
 
 const translations = [...document.querySelectorAll("[data-zh]")].map(element => ({
   element, english: element.textContent, chinese: element.dataset.zh
 }));
-const translatedAttributes = ["aria-label", "title", "placeholder", "content", "href"].flatMap(name =>
+const translatedAttributes = ["aria-label", "title", "placeholder", "content", "href", "alt", "src"].flatMap(name =>
   [...document.querySelectorAll(`[data-zh-${name}]`)].map(element => ({
     element, name, english: element.getAttribute(name), chinese: element.getAttribute(`data-zh-${name}`)
   }))
@@ -305,8 +328,8 @@ function setLanguage(language) {
     element.setAttribute(name, isChinese() ? chinese : english);
   }
   toast.textContent = "";
-  updateClock();
-  renderContributions();
+  if (document.querySelector("#local-time")) updateClock();
+  if (calendar) renderContributions();
 }
 
 for (const button of languageButtons) {
