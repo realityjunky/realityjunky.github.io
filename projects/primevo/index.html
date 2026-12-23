@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-zh="PrimEvo · 谢泓禹">PrimEvo · Hongyu(Harrison) Xie</title>
-  <meta name="description" data-zh-content="我如何用本体串联实验记录、决策依据和科研查询。探索 PrimEvo 的语义层、数据整理流程和两款应用。" content="How I use an ontology to connect experiment records, expert decisions and research questions in PrimEvo. Explore the semantic layer, data curation and applications.">
+  <meta name="description" data-zh-content="用六幅漫画追溯一次科研查询，看看 PrimEvo 如何通过本体串联实验记录、专家判断和可核对的答案。" content="Follow a read count from a lab workbook to a research answer in six cartoons. See how I built PrimEvo’s semantic layer, data curation tools and applications.">
   <link rel="canonical" href="https://realityjunky.github.io/projects/primevo/">
   <link rel="icon" href="../../assets/hx.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,6 +45,32 @@
     <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
     <symbol id="i-question" viewBox="0 0 24 24"><path d="M5 20v-3H4q-2 0-2-2V5q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-9zM10 8a2 2 0 1 1 3 1.7l-1 .8m0 3h.01"/></symbol>
+    <defs>
+      <g id="record">
+        <path fill="var(--page)" d="M5 0h36l15 15v46q0 5-5 5H5q-5 0-5-5V5q0-5 5-5Z"/>
+        <path fill="var(--wash)" d="M41 0v11q0 4 4 4h11Z"/>
+        <path d="M9 10h13M9 49h38M9 56h24"/>
+        <path stroke-width="4.5" d="M19 25v4m21-4v4"/>
+        <path d="M25 33q4.5 6 9 0"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M12 34h4m27 0h4"/>
+      </g>
+      <g id="researcher">
+        <path fill="var(--page)" d="M6 102q1-22 23-28l12-4V55h18v17l9 3q16 5 19 27Z"/>
+        <path fill="var(--wash)" d="m36 72 15 7 10-7-7 30h-6Z"/>
+        <path d="m31 74-5 11 11-1-5 7 9 11m24-28 7 11-7-1 4 7-8 11"/>
+        <circle cx="19" cy="19" r="14" fill="var(--ink)"/>
+        <path fill="var(--ink)" d="M42 66C17 64 10 35 23 18 36 1 75 6 78 31l-4 12Z"/>
+        <path stroke="var(--page)" d="M11 18q1-6 7-7m9 16q5-10 17-12"/>
+        <path fill="var(--page)" d="M40 57c-12 2-13-15-2-13l3 2q1-12 10-21 8 8 21 6c5 11 5 34-9 37q-14 3-23-11Z"/>
+        <path d="m38 44 7 1m20 0h4m-5 4 2 4-3 1m-9 3q4 5 9 1"/>
+        <g stroke="var(--emphasis)">
+          <circle cx="55" cy="44" r="10"/>
+          <circle cx="77" cy="43" r="8"/>
+        </g>
+        <path stroke-width="3.5" d="M57 43v3m19-4v3"/>
+        <path stroke="var(--accent)" stroke-width="3" d="M46 55h4"/>
+      </g>
+    </defs>
   </svg>
   <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
 
@@ -146,9 +172,185 @@
         </div>
       </div>
 
-      <section class="project-figure" id="semantic-layer">
+      <section class="project-figure" id="answer-trail" aria-labelledby="trail-title">
         <header>
           <span aria-hidden="true">01</span>
+          <div>
+            <h2 id="trail-title" data-zh="从工作簿到查询结果">From workbook to answer</h2>
+            <p data-zh="第 07 次分析中，靶标 B 的读段数为零。这个零是实测值，还是导入时填补空白单元格的默认值？">Run 07 shows zero reads for Target B. Was that zero measured or filled in for a blank?</p>
+          </div>
+        </header>
+        <div class="answer-story">
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="107" cy="106" rx="88" ry="5" fill="var(--wash)" stroke="none"/>
+              <g transform="translate(-8 0) rotate(-7 59 65)">
+                <rect x="23" y="26" width="64" height="78" rx="6" fill="var(--wash)"/>
+                <rect x="28" y="22" width="64" height="78" rx="5" fill="var(--page)"/>
+                <path d="M40 17v10m13-10v10m14-10v10m13-10v10M39 38h23"/>
+                <path class="highlight" fill="var(--wash)" d="M38 47h44v43H38z"/>
+                <path class="highlight" d="M38 58h44M38 69h44M38 80h44M53 47v43m15-43v43"/>
+              </g>
+              <path class="highlight" d="M95 30q13-13 28-11m-7-6 7 6-7 6"/>
+              <g transform="translate(132 23) rotate(7 28 33)">
+                <path d="M16 65q-2 12-15 9m38-9q1 11 12 11M54 40q16 2 17-15M1 38q-14 0-14 11"/>
+                <path stroke-width="5" d="m2 74-2 5m51-3 3-4"/>
+                <use href="#record"/>
+                <g class="highlight" transform="translate(-44 49) rotate(-20)">
+                  <path fill="var(--page)" d="M0 0h25l10 11-10 11H0Z"/>
+                  <circle cx="27" cy="11" r="1.5"/>
+                  <text x="12" y="16">ID</text>
+                </g>
+              </g>
+              <path class="highlight" d="m185 12-3 7m14 0-6 5m11 6-7 1"/>
+            </svg>
+            <figcaption>
+              <strong data-zh="给样本分配编号">Identify the sample</strong>
+              <p data-zh="实验人员填完一行，模板构建器就给样本分配编号。导出的工作簿带着这个编号进入 ETL 流程。">When a technician finishes a row, Template Builder assigns the sample an ID. The exported workbook carries it into ETL.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="111" cy="106" rx="92" ry="5" fill="var(--wash)" stroke="none"/>
+              <path d="M16 40h12M8 50h16M13 60h5"/>
+              <g transform="translate(34 24) rotate(8 28 33)">
+                <path d="M4 41q-11-2-15 7m65-7q16 0 22-13M16 65q-1 15-14 15m37-15 13 12 7-2"/>
+                <path stroke-width="5" d="M2 77v5m57-7 2 4"/>
+                <use href="#record"/>
+              </g>
+              <path fill="var(--page)" d="M125 29v62c0 17 73 17 73 0V29Z"/>
+              <ellipse cx="161.5" cy="29" rx="36.5" ry="12" fill="var(--wash)"/>
+              <path d="M125 50c0 17 73 17 73 0M125 71c0 17 73 17 73 0m-62-25 5 1m-5 20 5 1m-5 20 5 1"/>
+              <g class="highlight">
+                <circle cx="109" cy="46" r="12" fill="var(--page)"/>
+                <path d="m102 46 5 5 9-10"/>
+                <rect x="150" y="58" width="37" height="28" rx="6" fill="var(--page)"/>
+                <text x="168.5" y="77">42</text>
+              </g>
+            </svg>
+            <figcaption>
+              <strong data-zh="保留原始读数">Keep the original counts</strong>
+              <p data-zh="ETL 核对编号，将数据写入 PostgreSQL。在本例的数据修订版 42 中，B 的读段数为 0，C 的读段数仍为空。">ETL checks the IDs and loads the records into PostgreSQL. In data revision 42, B has a count of zero and C’s count stays blank.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="110" cy="106" rx="93" ry="5" fill="var(--wash)" stroke="none"/>
+              <use href="#researcher" x="6" y="2"/>
+              <path fill="var(--page)" d="m84 87 13-4 6 12-12 8"/>
+              <g transform="translate(100 36) rotate(-8 50 32)">
+                <path fill="var(--page)" d="M1 5q25-5 49 6Q74 0 99 5v57q-24-5-49 5Q26 57 1 62Z"/>
+                <path fill="var(--wash)" d="M0 10q26-4 50 7 24-11 50-7v56q-27-5-50 5-24-10-50-5Z"/>
+                <path d="M50 17v54M43 15v51"/>
+                <g class="highlight">
+                  <path d="m66 34 10-10 10 10M66 34h20"/>
+                  <circle cx="66" cy="34" r="3.5" fill="var(--page)"/>
+                  <circle cx="76" cy="24" r="3.5" fill="var(--page)"/>
+                  <circle cx="86" cy="34" r="3.5" fill="var(--page)"/>
+                </g>
+                <path fill="var(--page)" d="M-3 41h7a4 4 0 0 1 0 8h1a4 4 0 0 1-1 8h-7q-6-8 0-16ZM104 25h-7a4 4 0 0 0 0 8h-1a4 4 0 0 0 1 8h7q6-8 0-16Z"/>
+                <path d="M18 26h13m-13 9h13m-13 9h7"/>
+                <text class="version" x="75" y="52">0.1.14</text>
+              </g>
+              <g class="highlight">
+                <path d="m138 17 6 6 11-12"/>
+                <circle cx="146" cy="18" r="14"/>
+                <path d="m167 15 6-4m-5 12 7 2"/>
+              </g>
+            </svg>
+            <figcaption>
+              <strong data-zh="发布读段数的定义">Publish the definition</strong>
+              <p data-zh="专家确认「读段数」的含义后，我把这个字段映射到观测记录。语义版本 0.1.14 规定了查询时如何区分零和缺失值。">An expert reviews the definition of “read count.” I map the field to an observation. Release 0.1.14 keeps zero distinct from missing.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="64" cy="106" rx="50" ry="5" fill="var(--wash)" stroke="none"/>
+              <g transform="translate(-8 0)">
+                <use href="#researcher" x="15" y="2"/>
+                <path fill="var(--page)" d="M80 103q2-17 17-26l9 10-13 16Z"/>
+                <path fill="var(--page)" d="M97 77q-3-9 2-12l5-3 5-10q5-3 5 2l-5 13h5q4 0 3 6l-5 10-7 3Z"/>
+                <path d="m100 90-9-10"/>
+              </g>
+              <path d="M99 24q-1-10 9-10c10 0 12 11 5 15q-6 3-6 8m0 6v.1" stroke-width="3"/>
+              <path d="M124 54c16 0 3-26 23-26m-4-4 4 4-4 4m-19 22c16 0 3 28 23 28m-4-4 4 4-4 4"/>
+              <circle cx="177" cy="28" r="22"/>
+              <path d="m177 16 13 6-13 6-13-6Zm-13 13 13 6 13-6m-26 7 13 6 13-6"/>
+              <g class="highlight">
+                <circle cx="177" cy="82" r="22" fill="var(--wash)"/>
+                <path d="M161 82h8l4-11 6 22 5-11h9"/>
+              </g>
+            </svg>
+            <figcaption>
+              <strong data-zh="问清「靶标」的含义">Clarify “target”</strong>
+              <p data-zh="我问「有哪些靶标？」科研助手追问「想查产品设计覆盖的范围，还是某次分析的结果？」我选了第 07 次分析。">When I ask about targets, the assistant asks, “Do you mean panel coverage or results from a run?” I choose Run 07.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="110" cy="106" rx="93" ry="5" fill="var(--wash)" stroke="none"/>
+              <g transform="translate(28 20) rotate(-6 28 33)">
+                <path d="M15 65v15h-6m29-15v16h6M1 40q-14 10-2 18m56-21q15 2 25-9"/>
+                <use href="#record"/>
+              </g>
+              <g transform="translate(95 33) rotate(-10)">
+                <path fill="var(--page)" d="M0 0h42v10a5 5 0 0 0 0 10v10H0V20a5 5 0 0 0 0-10Z"/>
+                <text x="21" y="20">MCP</text>
+              </g>
+              <path d="M118 72h12m-4-4 4 4-4 4"/>
+              <g class="highlight">
+                <path fill="var(--wash)" d="m160 65 28-55q2-4 6-2l4 2q3 2 1 6l-29 55Z"/>
+                <path d="m183 20 8 12m-16 3 8 12m-16 3 8 12"/>
+              </g>
+              <rect x="143" y="54" width="39" height="50" rx="7" fill="var(--page)"/>
+              <path d="M138 104h49"/>
+              <text x="162.5" y="98">SQL</text>
+              <circle class="highlight" cx="162.5" cy="71" r="11" fill="var(--wash)"/>
+              <path class="highlight" d="m156 71 5 5 8-10M160 10l1 9m-14-4 6 7"/>
+            </svg>
+            <figcaption>
+              <strong data-zh="校验查询请求">Check the request</strong>
+              <p data-zh="MCP 适配器每次都核验我的权限。网关对照已发布的目录检查查询方案，再通过默认的 SQL 后端读取数据。">The MCP adapter checks my access on every request. The gateway validates the plan against the catalog and runs it using SQL by default.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <ellipse cx="110" cy="106" rx="91" ry="5" fill="var(--wash)" stroke="none"/>
+              <path fill="var(--page)" d="M22 14h93v87H22Z"/>
+              <path d="M22 31h93M22 54h93M22 78h93M52 31v70M32 23h23m8 0h7"/>
+              <text x="37" y="48">A</text>
+              <text x="37" y="71">B</text>
+              <text x="37" y="95">C</text>
+              <text x="72" y="47">24</text>
+              <path d="M66 90h12"/>
+              <g transform="translate(138 22) rotate(6 28 33)">
+                <path d="M15 66q-3 14-11 14m34-14 2 13h9m7-39q11 7 12-9"/>
+                <use href="#record"/>
+              </g>
+              <path d="M137 64q-13 8-6 22"/>
+              <g class="highlight">
+                <path fill="var(--wash)" d="m101 72 33 14a5 5 0 0 1-4 10L97 81Z"/>
+                <circle cx="87" cy="66" r="20" fill="var(--page)"/>
+                <path d="M75 60q2-4 7-6M101 36l-3 7m11-1-5 5m6 6-2 1"/>
+                <text class="zero" x="87" y="75">0</text>
+              </g>
+            </svg>
+            <figcaption>
+              <strong data-zh="回查原始记录">Trace the answer</strong>
+              <p data-zh="答案附有来源记录、语义版本和数据修订版。核对原始记录就能确认，B 确实测得了零条读段，C 则没有记录读段数。">The answer cites the source records, release and data revision. I can verify that the run recorded zero reads for B and no count for C.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <details class="project-notes">
+          <summary><span data-zh="为什么答案里有两个版本号？">Why does the answer carry two version numbers?</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-zh="语义版本 0.1.14 决定如何解读这些字段。数据修订版 42 标明查询读取的是哪一版记录。假如后来补录了 C 的读段数，数据修订版就会更新，而「读段数」的定义可以保持不变。">Release 0.1.14 defines how to interpret the fields. Revision 42 identifies the records the query read. If someone later supplies C’s count, the data revision changes while the definition of “read count” can stay the same.</p>
+          <p data-zh="网关把两个版本号都保存在查询上下文里。若我只想核对 B 的依据，网关会创建一个关联的子查询，上一次查询的范围和结果保持不变。">The gateway keeps both versions in the query context. If I narrow the question to B’s supporting records, it creates a linked query that leaves the original scope and result intact.</p>
+        </details>
+      </section>
+
+      <section class="project-figure" id="semantic-layer">
+        <header>
+          <span aria-hidden="true">02</span>
           <div>
             <h2 data-zh="语义层">Semantic layer</h2>
             <p data-zh="研究人员说的「靶标」是什么？在本体中，我把它建模为某个实体在特定产品版本中扮演的角色。产品设计决定要检测什么，每次分析则单独记录实际观测值。">What does a researcher mean by “target”? In the ontology, I model it as a role an entity plays for a particular product version. The design says what to look for. Each analysis records what we observed.</p>
@@ -191,7 +393,7 @@
 
       <section class="project-figure" id="data-curation">
         <header>
-          <span aria-hidden="true">02</span>
+          <span aria-hidden="true">03</span>
           <div>
             <h2 data-zh="数据整理">Data curation</h2>
             <p data-zh="我需要保留两类信息。工作簿记录实验中发生了什么，研究人员还需要写清楚，哪些证据让他们做出了决定。">A workbook can tell me what happened in an experiment. To understand why the team made a decision, I also need the researcher’s reasoning.</p>
@@ -225,7 +427,7 @@
       </section>
       <section class="project-figure" id="applications">
         <header>
-          <span aria-hidden="true">03</span>
+          <span aria-hidden="true">04</span>
           <div>
             <h2 data-zh="应用">Applications</h2>
             <p data-zh="两款应用通过实验工作簿衔接。实验人员可以随时修改草稿。工作簿导出、校验并入库后，研究人员就可以查询这些数据了。">The experiment workbook connects the two apps. Lab staff can edit a draft freely. Researchers can query the records once ETL validates and loads the exported workbook.</p>
@@ -292,6 +494,7 @@
       <a href="../badger/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Badger</a>
       <a href="../badger/#cq-workflow"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="Badger · CQ 工作流在线演示">Badger · CQ workflow live demo</span></a>
       <a href="#primevo"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> PrimEvo</a>
+      <a href="#answer-trail"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> <span data-zh="PrimEvo · 图解从工作簿到查询结果的过程">PrimEvo · From workbook to answer in six cartoons</span></a>
       <a href="#semantic-layer"><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg> <span data-zh="PrimEvo · 语义层与本体">PrimEvo · Semantic layer &amp; ontology</span></a>
       <a href="#data-curation"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> <span data-zh="PrimEvo · 数据整理、ETL 与决策批次">PrimEvo · Data curation, ETL &amp; Decision Runs</span></a>
       <a href="#applications"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> <span data-zh="PrimEvo · 模板构建器与科研助手">PrimEvo · Template Builder &amp; Research Assistant</span></a>
